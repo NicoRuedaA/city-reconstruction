@@ -13,3 +13,5 @@ __pycache__/
 !docs/feria/*.webp
 examples/feria/generated/
 !docs/lidar/*.webp
+!docs/casos/*.webp
+!docs/casos/catedral.jpg

@@ -1,10 +1,29 @@
 # City Camera
 
-**De una foto de calle a un modelo que puedes recorrer en [Open City](https://github.com/NicoRuedaA/open-city).** Así trabajamos en *Albacete · mundo abierto*. Guardamos la cámara, construimos el volumen con medidas independientes y volvemos al mismo sitio para comprobar qué encaja.
+**Reconstruye un tramo de ciudad con fotografías, Catastro, ortofotos y LiDAR.** En *Albacete · mundo abierto* guardamos la cámara de calle, medimos cada cuerpo del edificio y volvemos al mismo sitio para comprobar la geometría. Aquí puedes repetir el proceso en Blender y recorrer la Feria en [Open City](https://github.com/NicoRuedaA/open-city).
 
 ![Recinto Ferial de Albacete en Open City. Los Redondeles a la izquierda, los pabellones del paseo y la Puerta de Hierros a la derecha](docs/feria/open-city-recinto.webp)
 
 *El Recinto Ferial en Open City, visto desde 146 m. [Reproduce esta vista](#probar-en-open-city) o sigue el proceso desde la foto de la entrada.*
+
+## Tres ejercicios de reconstrucción
+
+| [Puerta de Hierros](#modelar-en-blender) | [Catedral](examples/catedral/README.md) | [Calle Ancha](examples/calle-ancha/README.md) |
+| --- | --- | --- |
+| ![Puerta de Hierros](docs/feria/ejercicio-oblicua.webp) | ![Escalinata y torre](docs/casos/catedral-conjunto.webp) | ![Miradores de Casa Cabot](docs/casos/calle-ancha-esquina.webp) |
+| Construye cinco pasos y comprueba la colisión en el recorrido. | Ajusta una cámara y resuelve dos accesos a distinta altura. | Sigue el eje de una calle y asigna los rótulos a su finca. |
+
+[El método completo](METODO.md) · [Guía para agentes](AGENTS.md) · [Plantilla de encargo](docs/agentes/ENCARGO.md) · [Fuentes y licencias](docs/casos/README.md)
+
+La Feria incluye una ciudad para Open City. La Catedral y Casa Cabot son estudios de Blender con mallas de cerca y de lejos. Los tres ejemplos incluyen material para empezar sin consultar servicios geográficos.
+
+### Del terreno a la fachada
+
+1. **Investiga.** [Prepara un dossier](docs/investigacion/README.md), identifica las [partes y el frente de calle](docs/catastro/README.md) y [mide las cubiertas](docs/lidar/README.md).
+2. **Modela.** [Ajusta la cámara](docs/fotogrametria/README.md), [construye el volumen](docs/arquitectura/README.md), [documenta los locales](docs/comercios/README.md) y [contrasta los materiales](docs/materiales/README.md).
+3. **Comprueba.** [Compara los dos niveles de detalle](docs/optimizacion/README.md), [prueba las colisiones](docs/validacion/README.md) y [organiza la segunda revisión](docs/agentes/README.md).
+
+## La puerta como primer ejercicio
 
 | Puerta de Hierros · fotografía | Modelo de Albacete · Blender |
 | --- | --- |
@@ -36,6 +55,31 @@ npm test
 | Verla en el juego | Una copia de Open City con sus dependencias. Los [13 GLB](examples/feria/models/) ya están incluidos. |
 
 Puedes empezar directamente en [Blender](#modelar-en-blender) o [Open City](#probar-en-open-city) con las fichas incluidas. El ejercicio funciona sin cuenta de Google ni clave de API.
+
+### Prueba rápida con la Catedral
+
+Desde la raíz, con [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado para las herramientas Python, ejecuta estas dos órdenes. Abre el HTML que imprime la segunda. La primera ejecución prepara Python 3.12 y las dependencias.
+
+```bash
+npm run auditar -- examples/catedral/zona.json
+npm run comparar -- docs/casos/catedral.jpg docs/casos/catedral-foto.webp
+```
+
+| Fotografía de Hetemacaba, CC0 | Vista estimada en Blender |
+| --- | --- |
+| ![La portada real de la Catedral](docs/casos/catedral.jpg) | ![Render de la portada](docs/casos/catedral-foto.webp) |
+
+[Original y créditos](docs/casos/README.md). Alterna entre cortina y opacidad. Comprueba el rosetón, los faroles y el borde de la puerta. Sigue el [ejemplo de la Catedral](examples/catedral/README.md) para generar el render.
+
+### Herramientas para cada etapa
+
+| Orden desde la raíz | Resultado |
+| --- | --- |
+| `npm run dossier -- examples/calle-ancha/zona.json --fotos 2` | Consulta Catastro, IGN, OSM, Panoramax y Commons. Guarda la planta y las referencias en privado. |
+| `npm run alturas -- data/dossiers/calle-ancha --plan` | Calcula las teselas del lote. Con los LAZ preparados, quita `--plan` para medir todas las partes completas. |
+| `npm run lidar -- --muestra` | Mide el ejemplo de Feria con los dos recortes incluidos. |
+| `npm run auditar -- examples/feria/city.toml` | Revisa las cajas y costes de los dos distritos. |
+| `npm run comparar -- docs/casos/calle-ancha-conjunto.webp docs/casos/calle-ancha-conjunto-lod1.webp` | Crea una comparación local con muestreo de color. |
 
 ## Leer la calle antes de modelar
 
@@ -277,6 +321,6 @@ Usa tu ficha en lugar de `data/camara.json`. Elige `local` para una proyección 
 
 ## Autor y contribuciones
 
-**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Consulta los [créditos y licencias del ejercicio y las imágenes](docs/feria/README.md) y los [créditos de los recortes LiDAR](examples/feria/lidar/README.md).
+**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Consulta los [créditos y licencias de los tres casos](docs/casos/README.md) y los [créditos de los recortes LiDAR](examples/feria/lidar/README.md).
 
-Para proponer cambios, ejecuta `npm test` y abre un PR con una prueba reproducible. Si modificas LiDAR, ejecuta también `npm run test:lidar`. Usa datos sintéticos y evita incluir originales, direcciones privadas, perfiles de navegador o el contenido de `data/`.
+Para proponer cambios, ejecuta `npm test` y abre un PR con una prueba reproducible. Para las herramientas Python ejecuta también `npm run test:lidar` y `npm run test:zonas`. Usa datos sintéticos y evita incluir originales, direcciones privadas, perfiles de navegador o el contenido de `data/`.

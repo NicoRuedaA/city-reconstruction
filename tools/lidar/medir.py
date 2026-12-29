@@ -39,7 +39,10 @@ class Site:
         if not math.isfinite(spec['yaw']):
             raise ValueError('El giro debe ser un número finito en radianes.')
         self.c, self.s = math.cos(spec['yaw']), math.sin(spec['yaw'])
-        self.parts = {k: Polygon(v) for k, v in spec['parts'].items()}
+        self.parts = {
+            k: Polygon(v['outer'], v.get('holes')) if isinstance(v, dict) else Polygon(v)
+            for k, v in spec['parts'].items()
+        }
         if not self.parts or any(not p.is_valid or p.area <= 0 for p in self.parts.values()):
             raise ValueError('Indica contornos simples válidos por cuerpo.')
         footprint = union_all(list(self.parts.values()))

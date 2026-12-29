@@ -13,12 +13,25 @@ City Camera guarda cámaras y referencias de calle, proyecta las cámaras al map
 
 | Tarea | Herramienta | Cómo comprobar el resultado |
 | --- | --- | --- |
+| Reunir fuentes de una zona | [npm run dossier](docs/investigacion/README.md) | Revisa la planta y los errores de cada proveedor. |
+| Medir varias fincas | [npm run alturas](tools/zones/alturas.py) | Distingue partes completas, medidas y pendientes. |
+| Superponer dos imágenes | [npm run comparar](docs/fotogrametria/README.md) | Revisa relación de aspecto, cámara y dos puntos de control. |
+| Revisar GLB y niveles de detalle | [npm run auditar](docs/validacion/README.md) | Examina avisos y cruces de cajas en la escena. |
 | Obtener una referencia de calle | [npm start](start.cjs) | Lee la ficha que imprime la terminal y comprueba la imagen si la pediste. |
 | Recuperar una toma local | [npm run referencias](tools/zones/references.mjs) | Busca la zona en `data/raw/referencias-zonas.json` o abre el índice HTML. |
 | Calcular una cámara sin abrir el juego | [npm run open-city](open-city.mjs) | Comprueba `OC_CAM` y `OC_BENCH_RES` en la salida. |
 | Renderizar el recinto | [npm run feria](examples/feria/captura.mjs) | Abre el nuevo PNG de `data/feria/<vista>/`. |
 | Medir una pieza con LiDAR | [npm run lidar](docs/lidar/README.md) | Comprueba teselas, puntos de suelo, perfil y alturas por cuerpo. |
 | Modificar la puerta didáctica | [puerta.py](examples/feria/puerta.py) | Comprueba los 45 rayos, el GLB y el render desde dos ángulos. |
+
+## Reconstruir un tramo
+
+Lee [el método](METODO.md). Para una tarea compartida prepara [un encargo por pieza](docs/agentes/ENCARGO.md). Usa una carpeta privada por responsable, conserva el estado anterior y evita que varios agentes escriban en el mismo dossier. El coordinador integra una sola vez cada finca y objeto. Al retomar, lee los resultados del disco.
+
+1. Ejecuta `npm run dossier -- examples/calle-ancha/zona.json --fotos 2` o sustituye la ficha por la del encargo. Comprueba `manifest.json`, la planta, la fecha y las licencias. Distingue las fotos de consulta de los archivos que se pueden compartir.
+2. Revisa el [frente de la calle](docs/catastro/README.md) y el [inventario de locales](docs/comercios/COMERCIOS.md). Calcula `npm run alturas -- data/dossiers/calle-ancha --plan`. Consigue los LAZ autorizados antes de medir. Abre el perfil de cada pieza singular por separado.
+3. Repite las cámaras de [Catedral](examples/catedral/README.md) o [Cabot](examples/calle-ancha/README.md) con `tools/zones/render.py`. Usa `npm run comparar` para revisar la primera pasada, registra discrepancias y repite tras corregir. Guarda cada versión antes de reutilizar el nombre.
+4. Ejecuta `npm run auditar -- examples/catedral/zona.json` o pasa el escenario correspondiente. Identifica los solapes que requieren examen y comprueba el paso a pie si dispones del juego. Completa [la entrega](docs/agentes/ENTREGA.md) con lo probado y lo pendiente.
 
 ## Guardar y recuperar una toma
 
@@ -110,6 +123,6 @@ Para validar el escenario desde City Camera con ambos proyectos contiguos, ejecu
 
 ## Verificación y entrega
 
-- Ejecuta `npm test`. Para LiDAR añade `npm run test:lidar` y contrasta la muestra con la tabla de la guía. Para aislar un cambio usa `node --test tests/camera.test.mjs`, `node --test tests/open-city.test.mjs` o `node --test tests/feria.test.mjs`. Usa datos sintéticos en las pruebas.
+- Ejecuta `npm test`. Para los dossiers, lotes y comparativas añade `npm run test:zonas`. Para LiDAR añade `npm run test:lidar` y contrasta la muestra con la tabla de la guía. Para aislar un cambio usa `node --test tests/camera.test.mjs`, `node --test tests/open-city.test.mjs` o `node --test tests/feria.test.mjs`. Usa datos sintéticos en las pruebas.
 - Si cambias la geometría, revisa la misma cámara antes y después y recorre el paso afectado en ambos sentidos cuando sea posible. Los rayos de Blender prueban la malla y las pruebas de Node revisan las cajas. Indica por separado si comprobaste el recorrido en el juego.
 - Entrega las rutas de los resultados, la cámara utilizada, los comandos que funcionaron y las limitaciones observadas. Si solo calculaste la cámara, identifica la imagen de referencia como tal.

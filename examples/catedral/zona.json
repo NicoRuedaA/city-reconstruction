@@ -1,0 +1,91 @@
+{
+  "id": "catedral",
+  "title": "Catedral de San Juan Bautista",
+  "lat": 38.9956999870654,
+  "lon": -1.8560299480490863,
+  "epsg": 25830,
+  "radius": 80,
+  "ref": "9271101WJ9197A",
+  "models": [
+    {
+      "file": "models/catedral.glb",
+      "lod1": "models/catedral-lod1.glb",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "file": "models/catedral-escalinata.glb",
+      "lod1": "models/catedral-escalinata-lod1.glb",
+      "at": [
+        -19.74,
+        0,
+        -10.72
+      ],
+      "yaw": -1.9993
+    }
+  ],
+  "views": {
+    "conjunto": [
+      [
+        -84,
+        54,
+        -69
+      ],
+      [
+        0,
+        9,
+        0
+      ],
+      39
+    ],
+    "portada": [
+      [
+        -56,
+        3,
+        -24
+      ],
+      [
+        -20,
+        12,
+        -7
+      ],
+      51
+    ],
+    "escalera": [
+      [
+        -35,
+        3,
+        -27
+      ],
+      [
+        -20,
+        2,
+        -11
+      ],
+      43
+    ],
+    "foto": [
+      [
+        -36.9,
+        1.9,
+        -28
+      ],
+      [
+        -17,
+        23,
+        -11.8
+      ],
+      65
+    ]
+  },
+  "resolution": {
+    "foto": [
+      1280,
+      1700
+    ]
+  }
+}
