@@ -2,6 +2,18 @@
 
 La puerta está en el acceso principal al Recinto Ferial de Albacete. Las fotos y los renders se pueden comparar sin conexión. Tras clonar el repositorio, abre [comparar.html](comparar.html) en un navegador. Arrastra la línea o usa las flechas. En GitHub el enlace muestra el código fuente del HTML.
 
+## Del vuelo al modelo
+
+![La nube del IGN y la reconstrucción desde una sola cámara](recinto-lidar.webp)
+
+La animación recorre la cortina del [visor 3D](../lidar/README.md#explorar-el-recinto-en-3d). Compara [416.359 puntos](../../examples/feria/lidar/README.md#nube-del-recinto) de LiDAR-PNOA-cob3 2022–2025 con la arquitectura de los dos distritos. Capturas, animación y modelo de Rubén Moyano, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Fuentes de la nube](../../examples/feria/lidar/README.md).
+
+| Puerta de Hierros R6 en Blender | Entrada en el juego |
+| --- | --- |
+| ![Fachada principal de la R6](modelo-frontal.webp) | ![Escudo y rejas de la entrada de Feria en Open City](open-city-r6.webp) |
+
+[Descargar la puerta en GLB](../../examples/feria/models/puerta.glb) · [Repetir la vista en Blender](../../README.md#modelar-en-blender) · [Recorrer el conjunto](../../README.md#probar-en-open-city)
+
 ## Fotografías
 
 Hetemacaba tomó las tres fotos el 11 de septiembre de 2026. Se descargaron de Wikimedia Commons, con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Se han reducido a 1360 × 1024 y convertido a WebP, sin recortar ni corregir la perspectiva.
@@ -14,7 +26,7 @@ Hetemacaba tomó las tres fotos el 11 de septiembre de 2026. Se descargaron de W
 
 ## Qué se ha renderizado
 
-Los archivos `ejercicio-*.webp` proceden de [puerta.py](../../examples/feria/puerta.py). Los archivos `modelo-*.webp` son renders de estudio del modelo detallado de **Albacete · mundo abierto**, revisión R6, aislado de la ciudad y con suelo plano. Ambos se hicieron en Blender 5.3.1 con Cycles. El ejemplo incluye el GLB didáctico, que se puede reconstruir sin descargar texturas ni usar fotografías como material.
+Los archivos `ejercicio-*.webp` proceden de [puerta.py](../../examples/feria/puerta.py). Los archivos `modelo-*.webp` son renders de estudio del modelo detallado de **Albacete · mundo abierto**, revisión R6, aislado de la ciudad y con suelo plano. Ambos se hicieron en Blender 5.3.1 con Cycles. Usa la opción `--r6` para renderizar el GLB distribuido. Sin ella se construye el ejercicio simplificado, que permite estudiar las aberturas sin descargar texturas.
 
 El modelo de Albacete usa seis materiales y 52 679 triángulos en su versión de cerca. El nivel lejano tiene 4 455. El escudo pétreo se interpretó a partir de [Albacete Escudo oficial](https://commons.wikimedia.org/wiki/File:Albacete_Escudo_oficial.png), Ignacio Gavira, dominio público según Commons. Los renders muestran el trabajo de modelado, con iluminación y entorno distintos de los de la foto.
 
@@ -41,7 +53,7 @@ Los [modelos](../../examples/feria/models/) del recinto proceden de *Albacete ·
 
 [Ejercicio](open-city-demo.webp) y [versión detallada](open-city-r6.webp) se capturaron en [Open City, de NicoRuedaA y colaboradores](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843). Mismo entorno, cámara, 16 h, tiempo seco y calidad alta. Para la serie se usaron capturas por tiempo y por fotograma. Consulta sus [créditos](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/CREDITS.md) y [fuentes y licencias](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/docs/FUENTES_Y_LICENCIAS.md) para el entorno. Los recursos de terceros conservan sus licencias.
 
-Para la segunda prueba se sustituyó el GLB del ejercicio en una copia temporal por el modelo de Albacete, tras descomprimir meshopt, deshacer la cuantización y convertir las texturas WebP a PNG. El GLB R6 se conserva en el proyecto de origen. El repositorio público incluye sus imágenes y el modelo simplificado del ejercicio.
+La escena pública carga la **Puerta de Hierros R6 del 15 de diciembre de 2026**. Se descomprimió meshopt, se deshizo la cuantización, se recalcularon tangentes y se convirtieron las texturas WebP a PNG. La geometría coincide con la de Albacete al comparar los vértices de cada triángulo al milímetro. Las capturas `open-city-r6` y `open-city-recinto` se repitieron con el GLB publicado. `open-city-demo` conserva la comparación histórica con el ejercicio.
 
 ## Cómo leer las diferencias
 

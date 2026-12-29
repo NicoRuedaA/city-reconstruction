@@ -105,7 +105,7 @@ export function parseGlbBounds(buffer) {
   return { box, primitives, triangles, materials: json.materials?.length ?? 0, bytes: buffer.byteLength };
 }
 
-function readModels(file) {
+export function readModels(file) {
   const read = path => readFileSync(path, 'utf8');
   if (!file.endsWith('city.toml')) return JSON.parse(read(file));
   const models = [];

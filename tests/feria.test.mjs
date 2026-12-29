@@ -30,7 +30,7 @@ test('Las cajas de colisión dejan cinco huecos practicables y conservan sus din
   const hits = (x, y) => model.solid.some(({center: [cx, cy], size: [w, h]}) =>
     Math.abs(x-cx) < w/2 && Math.abs(y-cy) < h/2);
   for (const [x, width, height] of [[-14.615, 2.92, 3.88], [-8.165, 1.1, 4.2], [0, 4.52, 5.9],
-    [8.33, 1.32, 4.2], [14.89, 2.92, 3.88]]) {
+    [8.33, 1.32, 4.12], [14.89, 2.92, 3.88]]) {
     for (const side of [-1, 0, 1]) {
       const u = x + side * (width/2 - 0.01);
       for (const y of [0.1, 1.7, height-0.01]) assert.equal(hits(u, y), false);

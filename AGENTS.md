@@ -13,6 +13,7 @@ City Reconstruction reúne el método de Albacete para reconstruir zonas en 3D c
 
 | Tarea | Herramienta | Cómo comprobar el resultado |
 | --- | --- | --- |
+| Revisar la Feria en 3D | [npm run visor](docs/lidar/README.md#explorar-el-recinto-en-3d) | Abre `data/visor/feria.html` y compara la nube con los dos distritos. |
 | Reunir fuentes de una zona | [npm run dossier](docs/investigacion/README.md) | Revisa la planta y los errores de cada proveedor. |
 | Medir varias fincas | [npm run alturas](tools/zones/alturas.py) | Distingue partes completas, medidas y pendientes. |
 | Superponer dos imágenes | [npm run comparar](docs/fotogrametria/README.md) | Revisa relación de aspecto, cámara y dos puntos de control. |
@@ -105,13 +106,13 @@ Abre el archivo que acaba de imprimir la terminal. Contrasta la cúpula, el cont
 
 ## Modificar y validar el modelo
 
-[puerta.py](examples/feria/puerta.py) construye la puerta simplificada. Usa `frontal` y repite con `oblicua`. Las fichas aéreas del recinto exceden el límite de altura de este script.
+[puerta.py](examples/feria/puerta.py) carga el [GLB R6](examples/feria/models/puerta.glb) con `--r6`. Sin esa opción construye la puerta simplificada. Usa `frontal` y repite con `oblicua`. Las fichas aéreas del recinto exceden el límite de altura de este script.
 
 ```bash
-blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json
+blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json --r6
 ```
 
-Busca `5 pasos · 45 rayos libres en la malla`. Revisa `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/frontal/`. Otra ejecución con la misma ficha reutiliza esos nombres. Para probar una revisión en el juego, sustituye el GLB de la puerta en una copia del escenario o en la rama de trabajo y conserva la versión previa.
+Busca `5 pasos · 45 rayos libres en la malla`. Revisa `puerta.blend` y `vista.png` en `data/feria/frontal/r6/`. El ejercicio sin `--r6` deja también un GLB en `data/feria/frontal/`. Otra ejecución con la misma ficha reutiliza esos nombres. Para probar una revisión en el juego, sustituye el GLB de la puerta en una copia del escenario o en la rama de trabajo y conserva la versión previa.
 
 Los dos distritos comparten coordenadas en metros, con X al este, Z al sur e Y hacia arriba. La puerta está en `[128, 128]` y el Templete en `[-52.1, 102.8]`. Revisa las colocaciones de [este](examples/feria/scenery/d0_0.toml) y [oeste](examples/feria/scenery/d-1_0.toml). Las cajas `solid` se editan por separado. Las de la puerta siguen los ejes locales de la malla y las de `suelo.glb` agrupan muros y apoyos del recinto.
 

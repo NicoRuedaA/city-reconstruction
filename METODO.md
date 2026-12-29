@@ -6,6 +6,8 @@ En Albacete empezamos con una plaza, un edificio reconocible y las calles por la
 
 **Para elegir el ejercicio**, usa [Feria](README.md#modelar-en-blender) si quieres construir una pieza desde cero, [Catedral](examples/catedral/README.md) para una plaza elevada o [Calle Ancha](examples/calle-ancha/README.md) para un tramo comercial. Los tres casos proceden del trabajo de Albacete.
 
+**Prueba el método sin salir del visor.** Ejecuta [npm run visor](docs/lidar/README.md#explorar-el-recinto-en-3d). Localiza la puerta en planta, activa **Alzado** y superpón los retornos a la R6. Señala las pendientes que se pueden medir desde el aire. Después mira la [foto interior](docs/feria/foto-interior.webp) y cuenta cuántos pasos habrías dejado abiertos solo con los datos del vuelo.
+
 ## 1. Fija el mapa antes de abrir Blender
 
 Dibuja el perímetro de trabajo y marca tres puntos fáciles de identificar en planta, por ejemplo dos esquinas y un paso de peatones. Anota la proyección, el origen, los ejes y la unidad. En [Open City](https://github.com/NicoRuedaA/open-city/blob/main/docs/CIUDADES.md) cada distrito mide 256 × 256 m. X crece al este, Z al sur e Y hacia arriba.

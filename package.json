@@ -21,9 +21,12 @@
     "auditar": "node tools/zones/audit.mjs",
     "alturas": "uv run --no-project --python 3.12 --with-requirements tools/zones/requirements.txt python tools/zones/alturas.py",
     "comparar": "uv run --no-project --python 3.12 --with-requirements tools/zones/requirements.txt python tools/zones/comparar.py",
-    "test:zonas": "uv run --no-project --python 3.12 --with-requirements tools/zones/requirements.txt python -m unittest discover -s tests -p test_zonas.py"
+    "test:zonas": "uv run --no-project --python 3.12 --with-requirements tools/zones/requirements.txt python -m unittest discover -s tests -p test_zonas.py",
+    "visor": "node tools/lidar/visor.mjs",
+    "nube": "uv run --no-project --python 3.12 --with-requirements tools/lidar/requirements.txt python tools/lidar/recinto.py"
   },
   "dependencies": {
+    "esbuild": "0.28.2",
     "playwright": "1.65.1",
     "proj4": "2.23.0",
     "smol-toml": "1.9.1",

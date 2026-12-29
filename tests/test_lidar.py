@@ -2,6 +2,7 @@
 
 import io
 import json
+import struct
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ from pyproj import CRS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/lidar'))
 import medir
+import recinto
 
 
 class LidarTest(unittest.TestCase):
@@ -33,6 +35,14 @@ class LidarTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.cache = Path(folder.name)
+
+    def test_ply_guarda_coordenadas_locales_color_y_clase(self):
+        path = self.cache / 'nube.ply'
+        recinto.write_ply(path, np.array([[1], [-2], [690.5], [6]]), 677.5)
+        header, data = path.read_bytes().split(b'end_header\n', 1)
+        self.assertIn(b'element vertex 1', header)
+        self.assertIn(medir.CREDIT.encode(), header)
+        self.assertEqual(struct.unpack('<fffBBBB', data), (1, -2, 13, 255, 143, 67, 6))
 
     def tile(self, key, epsg=25830):
         header = laspy.LasHeader(point_format=0, version='1.2')

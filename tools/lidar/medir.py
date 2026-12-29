@@ -48,7 +48,10 @@ class Site:
         footprint = union_all(list(self.parts.values()))
         outer = footprint.buffer(6)
         self.ring = outer.difference(footprint.buffer(1))
-        self.bounds = outer.bounds
+        self.set_bounds(outer.bounds)
+
+    def set_bounds(self, bounds):
+        self.bounds = bounds
         # Margen conservador para la proyección local y la convergencia de cuadrícula.
         radius = math.hypot(*np.maximum(np.abs(self.bounds[:2]), np.abs(self.bounds[2:])))
         if not radius <= 400:

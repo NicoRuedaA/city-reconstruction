@@ -1,50 +1,56 @@
 # City Reconstruction
 
-**Reconstruye un tramo de ciudad con fotografías, Catastro, ortofotos y LiDAR.** En *Albacete · mundo abierto* guardamos la cámara de calle, medimos cada cuerpo del edificio y volvemos al mismo sitio para comprobar la geometría. Aquí puedes repetir el proceso en Blender y recorrer la Feria en [Open City](https://github.com/NicoRuedaA/open-city).
+**Del vuelo LiDAR a una ciudad que puedes recorrer.** Explora la Feria de Albacete en 3D, mide sus cubiertas y atraviesa la Puerta de Hierros en [Open City](https://github.com/NicoRuedaA/open-city). Aquí compartimos las herramientas, los modelos y el método de *Albacete · mundo abierto*.
 
-![Recinto Ferial de Albacete en Open City. Los Redondeles a la izquierda, los pabellones del paseo y la Puerta de Hierros a la derecha](docs/feria/open-city-recinto.webp)
+[![Los 416.359 puntos del vuelo LiDAR dejan paso al modelo 3D del Recinto Ferial, con los Redondeles a la izquierda y la Puerta de Hierros a la derecha](docs/feria/recinto-lidar.webp)](#instalar)
 
-*El Recinto Ferial en Open City, visto desde 146 m. [Reproduce esta vista](#probar-en-open-city) o sigue el proceso desde la foto de la entrada.*
+*Los mismos 320 × 210 m, vistos desde la misma cámara. El láser dibuja hasta las copas del paseo. La reconstrucción permite distinguir la Capilla, los soportales y el Templete. [Cómo se hizo](docs/lidar/README.md#explorar-el-recinto-en-3d) · [LiDAR-PNOA 2025 y créditos](examples/feria/lidar/README.md).*
 
-## Tres ejercicios de reconstrucción
+[**Abrir el visor**](#instalar) · [Medir un tejado](#medir-con-lidar) · [Modelar en Blender](#modelar-en-blender) · [Entrar en el juego](#probar-en-open-city) · [Reconstruir otra zona](METODO.md) · [Trabajar con agentes](AGENTS.md)
 
-| [Puerta de Hierros](#modelar-en-blender) | [Catedral](examples/catedral/README.md) | [Calle Ancha](examples/calle-ancha/README.md) |
-| --- | --- | --- |
-| ![Puerta de Hierros](docs/feria/ejercicio-oblicua.webp) | ![Escalinata y torre](docs/casos/catedral-conjunto.webp) | ![Miradores de Casa Cabot](docs/casos/calle-ancha-esquina.webp) |
-| Construye cinco pasos y comprueba la colisión en el recorrido. | Ajusta una cámara y resuelve dos accesos a distinta altura. | Sigue el eje de una calle y asigna los rótulos a su finca. |
+## Puerta de Hierros
 
-[El método completo](METODO.md) · [Guía para agentes](AGENTS.md) · [Plantilla de encargo](docs/agentes/ENCARGO.md) · [Fuentes y licencias](docs/casos/README.md)
-
-La Feria incluye una ciudad para Open City. La Catedral y Casa Cabot son estudios de Blender con mallas de cerca y de lejos. Los tres ejemplos incluyen material para empezar sin consultar servicios geográficos.
-
-### Del terreno a la fachada
-
-1. **Investiga.** [Prepara un dossier](docs/investigacion/README.md), identifica las [partes y el frente de calle](docs/catastro/README.md) y [mide las cubiertas](docs/lidar/README.md).
-2. **Modela.** [Ajusta la cámara](docs/fotogrametria/README.md), [construye el volumen](docs/arquitectura/README.md), [documenta los locales](docs/comercios/README.md) y [contrasta los materiales](docs/materiales/README.md).
-3. **Comprueba.** [Compara los dos niveles de detalle](docs/optimizacion/README.md), [prueba las colisiones](docs/validacion/README.md) y [organiza la segunda revisión](docs/agentes/README.md).
-
-## La puerta como primer ejercicio
-
-| Puerta de Hierros · fotografía | Modelo de Albacete · Blender |
+| El vuelo de 2025 sobre la malla | La entrada en Open City |
 | --- | --- |
-| ![Foto del arco central desde la plaza, con el alero y el escudo](docs/feria/foto-detalle.webp) | ![Render del mismo detalle con cámara estimada](docs/feria/modelo-detalle.webp) |
+| [![Puntos LiDAR sobre las tres cubiertas y el frontón de la R6](docs/lidar/puerta-r6.webp)](docs/lidar/README.md) | [![Entrada detallada con el escudo, los cinco pasos y la Capilla al fondo](docs/feria/open-city-r6.webp)](#probar-en-open-city) |
 
-*Fotografía de [Hetemacaba, CC0](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_%2835131%29.jpg). La posición de la segunda cámara se ha estimado visualmente. [Fuentes y créditos](docs/feria/README.md).*
+Desde el aire se distinguen los tres tejados. A pie de calle se ven también **dos pasos estrechos entre los tres arcos**. Para reconstruirlos combinamos la nube de puntos con fotos tomadas desde ambos lados. Puedes abrir el mismo modelo detallado **R6** en el visor, en Blender y en el juego.
 
-El ejercicio de Blender empieza en la **Puerta de Hierros**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
-
-[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Medir con LiDAR](#medir-con-lidar) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad) · [Guía para agentes](AGENTS.md)
+**Descarga directa** · [Puerta R6 en GLB](https://raw.githubusercontent.com/rubmoyanop/city-reconstruction/main/examples/feria/models/puerta.glb) · [Nube del recinto en PLY](https://raw.githubusercontent.com/rubmoyanop/city-reconstruction/main/examples/feria/lidar/feria.ply) · [Dos recortes LAZ](examples/feria/lidar/) · [Escenario completo](examples/feria/)
 
 ## Instalar
 
-Con Git y Node.js 22.18 o posterior, ejecuta lo siguiente.
+Con Git y Node.js 22.18 o posterior, genera el visor desde la carpeta del proyecto.
 
 ```bash
 git clone https://github.com/rubmoyanop/city-reconstruction.git
 cd city-reconstruction
 npm ci
-npm test
+npm run visor
 ```
+
+Abre **`data/visor/feria.html`** en un navegador con WebGL 2. El HTML lleva los datos y las mallas dentro. Una vez generado, funciona sin conexión, sin servidor y sin instalar Blender.
+
+1. En **Recinto**, arrastra para girar y mueve el deslizador de LiDAR a Modelo 3D. Sigue los dos anillos de la plaza hasta el paseo.
+2. En **Planta**, acerca la Capilla con la rueda o pellizca en una pantalla táctil. Busca las líneas de árboles que flanquean el paseo.
+3. En **Puerta**, pulsa **Superponer**. En **Alzado**, baja la intensidad de los puntos hasta que veas el tejado detrás del frontón. [Comprueba su altura](#medir-con-lidar).
+
+## Tres ejercicios de reconstrucción
+
+| [Feria](docs/feria/README.md) | [Catedral](examples/catedral/README.md) | [Calle Ancha](examples/calle-ancha/README.md) |
+| --- | --- | --- |
+| ![La Sartén desde el sur](docs/feria/open-city-recinto.webp) | ![Escalinata y torre](docs/casos/catedral-conjunto.webp) | ![Miradores de Casa Cabot](docs/casos/calle-ancha-esquina.webp) |
+| Recorre dos distritos desde la puerta hasta el Templete. | Resuelve un desnivel de 4,71 m y ajusta una cámara a la foto. | Sigue la alineación de los miradores y sitúa los comercios por fachada. |
+
+La Feria incluye una ciudad para Open City. La Catedral y Casa Cabot son estudios de Blender con mallas de cerca y de lejos. Los tres se pueden explorar con los archivos del repositorio.
+
+### Del terreno a la fachada
+
+1. **Investiga.** [Prepara un dossier](docs/investigacion/README.md), identifica las [partes y el frente de calle](docs/catastro/README.md) y [mide las cubiertas](docs/lidar/README.md).
+2. **Modela.** [Ajusta la cámara](docs/fotogrametria/README.md), [construye el volumen](docs/arquitectura/README.md), [documenta los locales](docs/comercios/README.md) y [contrasta los materiales](docs/materiales/README.md).
+3. **Comprueba.** [Compara dos niveles de detalle](docs/optimizacion/README.md), [prueba las colisiones](docs/validacion/README.md) y [organiza la segunda revisión](docs/agentes/README.md).
+
+### Herramientas opcionales
 
 | Qué quieres hacer | Qué necesitas |
 | --- | --- |
@@ -54,7 +60,7 @@ npm test
 | Construir la puerta | Blender en el PATH. El ejercicio se ha probado con Blender 5.3.1. |
 | Verla en el juego | Una copia de Open City con sus dependencias. Los [13 GLB](examples/feria/models/) ya están incluidos. |
 
-Puedes empezar directamente en [Blender](#modelar-en-blender) o [Open City](#probar-en-open-city) con las fichas incluidas. El ejercicio funciona sin cuenta de Google ni clave de API.
+Las fichas de ejemplo para [Blender](#modelar-en-blender) y [Open City](#probar-en-open-city) funcionan sin cuenta de Google ni clave de API.
 
 ### Prueba rápida con la Catedral
 
@@ -73,6 +79,8 @@ npm run comparar -- docs/casos/catedral.jpg docs/casos/catedral-foto.webp
 
 ### Herramientas para cada etapa
 
+[Guarda una cámara de calle](#guardar-una-cámara) para repetir la toma. El [método completo](METODO.md) explica cómo [adaptar el trabajo a otra ciudad](#usar-otra-ciudad).
+
 | Orden desde la raíz | Resultado |
 | --- | --- |
 | `npm run dossier -- examples/calle-ancha/zona.json --fotos 2` | Consulta Catastro, IGN, OSM, Panoramax y Commons. Guarda la planta y las referencias en privado. |
@@ -82,6 +90,12 @@ npm run comparar -- docs/casos/catedral.jpg docs/casos/catedral-foto.webp
 | `npm run comparar -- docs/casos/calle-ancha-conjunto.webp docs/casos/calle-ancha-conjunto-lod1.webp` | Crea una comparación local con muestreo de color. |
 
 ## Leer la calle antes de modelar
+
+| Puerta de Hierros · fotografía | Modelo de Albacete · Blender |
+| --- | --- |
+| ![Foto del arco central desde la plaza, con el alero y el escudo](docs/feria/foto-detalle.webp) | ![Render del mismo detalle con cámara estimada](docs/feria/modelo-detalle.webp) |
+
+*Fotografía de [Hetemacaba, CC0](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_%2835131%29.jpg). La posición de la segunda cámara se ha estimado visualmente. [Fuentes y créditos](docs/feria/README.md).*
 
 | Vista desde la plaza | Vista desde el recinto |
 | --- | --- |
@@ -156,30 +170,46 @@ npm run lidar -- --plan
 npm run lidar -- --muestra
 ```
 
-Abre `data/lidar/puerta/perfil.png`. En el centro se ven dos grupos de puntos. El inferior dibuja el tejado y el superior sigue el frontón. Aquí los hemos superpuesto a la malla del ejercicio.
+Abre `data/lidar/puerta/perfil.png`. En el centro se ven dos grupos de puntos. El inferior dibuja el tejado y el superior sigue el frontón. En la muestra, 540 retornos interiores del cuerpo central dan una mediana de 12,97 m. El 95 % queda por debajo de 17,31 m. Usar esa cifra como cumbrera elevaría casi tres metros el tejado del ejercicio.
 
-![Puntos LiDAR naranjas sobre el modelo de Blender. El alero queda a 11,68 m, la cubierta a 14,45 m y el frontón a 18,03 m](docs/lidar/modelo.webp)
+![Alzado de la R6 con los retornos bajos de la cubierta y el grupo rojo del frontón](docs/lidar/alzado-r6.webp)
 
-*Las cotas son las del modelo. Los puntos permiten comprobar dónde se simplificó la geometría. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 [scne.es](https://www.scne.es/).*
+*Vista Alzado del visor con Superponer activo. El color de los puntos indica la altura sobre el suelo local. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 [scne.es](https://www.scne.es/).*
 
 La [guía ilustrada de LiDAR](docs/lidar/README.md) explica cómo [descargar los LAZ con un agente o a mano](docs/lidar/README.md#2-consigue-los-laz), interpretar las medidas y repetir el proceso con otro edificio. Para probar la descarga automática de los recortes sin escritorio usa `npm run lidar -- --indice examples/feria/lidar/indice.json`.
 
 ## Modelar en Blender
 
-Desde la raíz de City Reconstruction ejecuta estos dos comandos. El primero mira de frente y el segundo desde el noreste.
+### Abrir la Puerta de Hierros R6
+
+[La malla de Albacete](examples/feria/models/puerta.glb) tiene 52.679 triángulos y seis materiales. En Blender puedes importarla como glTF 2.0 o usar esta orden para situar la cámara, comprobar los cinco pasos y guardar una escena editable.
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json --r6
+```
+
+| Desde la plaza | Desde el noreste |
+| --- | --- |
+| ![La R6 de frente con rejas, remate y tejas](docs/feria/modelo-frontal.webp) | ![La misma puerta con la profundidad de los arcos a la vista](docs/feria/modelo-oblicua.webp) |
+
+Abre `data/feria/frontal/r6/puerta.blend`. Para la segunda imagen cambia `frontal.json` por `oblicua.json`. El [comparador de fotografías](docs/feria/comparar.html) se abre desde la copia local. En GitHub se muestra su código.
+
+### Construir los cinco pasos desde cero
+
+Sin `--r6`, [puerta.py](examples/feria/puerta.py) construye una versión didáctica con volúmenes simples. Sirve para cambiar la luz de un arco y ver qué ocurre al atravesarlo. Sus archivos se guardan por separado y la escena de Open City sigue usando la R6.
 
 ```bash
 blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json
-blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/oblicua.json
 ```
+
+<details>
+<summary>Ver los volúmenes del ejercicio antes de añadir la forja, los aleros y el escudo</summary>
 
 | Ejercicio · frontal | Ejercicio · oblicua |
 | --- | --- |
 | ![Volúmenes simplificados con tres arcos y dos pasos menores](docs/feria/ejercicio-frontal.webp) | ![La oblicua deja ver el espesor de los muros y los túneles](docs/feria/ejercicio-oblicua.webp) |
-| **Modelo de Albacete · misma frontal** | **Modelo de Albacete · misma oblicua** |
-| ![Versión detallada con rejas, remate y tejas](docs/feria/modelo-frontal.webp) | ![Versión detallada en escorzo con las uniones entre cuerpos](docs/feria/modelo-oblicua.webp) |
 
-El [script de Blender](examples/feria/puerta.py) construye **la fila superior**. La inferior muestra hasta dónde llegamos en Albacete al trabajar el ladrillo, la forja, los aleros, los faroles y el escudo. Es un modelo independiente, identificado aquí como R6.
+</details>
 
 ### Qué hace el script
 
@@ -189,11 +219,11 @@ El [script de Blender](examples/feria/puerta.py) construye **la fila superior**.
 4. **Añade el relieve.** Las dovelas sobresalen del muro. Los pilares dejan dos pasos estrechos bajo las cubiertas bajas. El frontón llega a 18,03 m y la aguja continúa por encima.
 5. **Comprueba el paso.** `verificar()` lanza nueve rayos por abertura, a tres alturas y tres posiciones laterales. El resultado esperado es `5 pasos · 45 rayos libres en la malla`. Las colisiones del motor se definen aparte.
 
-Cada ejecución deja `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/<nombre-de-la-ficha>/`. Abre el .blend para editar las piezas. Para usar tu propia cámara de la puerta, sustituye el último argumento por la ruta que imprimió `vista`. El script supone suelo plano y admite cámaras entre 1 y 200 m del centro.
+La versión didáctica deja `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/<nombre-de-la-ficha>/`. Abre el .blend para editar las piezas. Para usar tu propia cámara de la puerta, sustituye el último argumento por la ruta que imprimió `vista`. El script supone suelo plano y admite cámaras entre 1 y 200 m del centro.
 
 **Revisa la cubierta con los puntos reales.** Si has hecho la medición, [añade la nube a una copia del modelo](docs/lidar/README.md#4-contrasta-la-malla-en-blender). Comprueba de frente y de lado dónde cambia la pendiente. Para los huecos de los arcos vuelve a las fotos de la plaza y del interior.
 
-**Prueba una modificación.** En `construir()` cambia el radio del arco central de `3.1` a `2.0`. La prueba falla porque deja de caber el paso libre de 4,52 m. Recupera el radio inicial y vuelve a generar la malla. El [GLB de la demo](examples/feria/models/puerta.glb) se mantiene separado de las pruebas locales.
+**Prueba una modificación.** En `construir()` cambia el radio del arco central de `3.1` a `2.0`. La prueba falla porque deja de caber el paso libre de 4,52 m. Recupera el radio inicial y vuelve a generar la malla. El [GLB R6 del juego](examples/feria/models/puerta.glb) se mantiene separado de las pruebas locales.
 
 ## Probar en Open City
 
@@ -205,7 +235,7 @@ La puerta da acceso al paseo. Al fondo está la Capilla y, al cruzarla, aparece 
 | --- | --- |
 | ![Adoquines y dos filas de árboles entre los pabellones](docs/feria/open-city-paseo.webp) | ![Templete y balaustrada desde el sur de la plaza](docs/feria/open-city-templete.webp) |
 
-Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-reconstruction`. Desde **City Reconstruction**, elige una toma. La primera orden reproduce la portada.
+Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-reconstruction`. Desde **City Reconstruction**, elige una toma. La primera orden reproduce la vista aérea de los dos distritos y la última sitúa la cámara delante del arco.
 
 ```bash
 npm run feria -- ../open-city
@@ -238,13 +268,18 @@ El [archivo de escenario](examples/feria/scenery/d0_0.toml) coloca el GLB en `[1
 
 ### Mismo motor, otra malla
 
+<details>
+<summary>Comparar la primera versión con la R6 desde el mismo punto</summary>
+
 | Puerta del ejercicio | Puerta detallada de Albacete |
 | --- | --- |
 | ![La Capilla a través del arco de la puerta del ejercicio](docs/feria/open-city-demo.webp) | ![La misma vista de la puerta con detalles de forja y piedra](docs/feria/open-city-r6.webp) |
 
-En esta segunda prueba cargamos **el modelo detallado R6 de Albacete** en una copia del distrito. Se mantienen cámara, hora, luz y resolución. Mira el espesor del alero, la sombra de las dovelas y las rejas plegadas. La vista 08 del [comparador](docs/feria/comparar.html) alterna ambas capturas. La 07 enfrenta el ejercicio de Blender con el mismo GLB en el juego.
+La primera captura conserva el ejercicio simplificado. La segunda usa **el modelo R6 que carga ahora el distrito**. Se mantienen cámara, hora, luz y resolución. Mira el espesor del alero, la sombra de las dovelas y las rejas plegadas. La vista 08 del [comparador](docs/feria/comparar.html) alterna ambas capturas. La 07 enfrenta el ejercicio de Blender con el mismo GLB en el juego.
 
-**Alcance de la prueba.** Validamos los dos distritos y capturamos ambas versiones en [Open City 9575138](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843), Linux, Vulkan y perfil de desarrollo. La prueba automática comprueba el paso entre la plaza y el Templete contra las cajas del escenario. Queda por comprobar a pie cada colisión. El suelo es plano y las manzanas del fondo son decorado simplificado. El GLB R6 no se distribuye con el ejercicio. [Procedencia, conversiones y licencias](docs/feria/README.md).
+</details>
+
+**Alcance de la prueba.** Validamos los dos distritos y capturamos ambas versiones en [Open City 9575138](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843), Linux, Vulkan y perfil de desarrollo. La prueba automática comprueba el paso entre la plaza y el Templete contra las cajas del escenario. Queda por comprobar a pie cada colisión. El suelo es plano y las manzanas del fondo son decorado simplificado. [Procedencia, conversiones y licencias](docs/feria/README.md).
 
 <details>
 <summary>Si el juego se cierra al arrancar o la captura sale negra</summary>
@@ -314,6 +349,8 @@ Usa tu ficha en lugar de `data/camara.json`. Elige `local` para una proyección 
 - **`x`, `z`, `game` y el HTML original pertenecen a Albacete.** Su origen es el Altozano. El enlace `?vista=` necesita un juego compatible, configurable con `STREET_VIEW_GAME_URL`. Open City usa las coordenadas geográficas de la ficha y vuelve a proyectarlas para cada ciudad.
 
 ## Trabajar con un agente
+
+> Lee AGENTS.md. Prepara el visor de Feria, mide la Puerta de Hierros con la muestra incluida y genera la vista frontal R6. Explica qué parte del frontón se confundiría con la cubierta si solo usáramos el percentil 95. Comprueba los cinco pasos en la malla y en las cajas del juego. Separa lo medido de lo estimado en la [entrega](docs/agentes/ENTREGA.md).
 
 [AGENTS.md](AGENTS.md) reúne los comandos, los archivos de salida y las comprobaciones para cada tarea. Si tienes los dos repositorios en carpetas contiguas, puedes empezar con este encargo.
 

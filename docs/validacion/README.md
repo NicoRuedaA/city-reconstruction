@@ -18,6 +18,10 @@ El [auditor](../../tools/zones/audit.mjs) guarda en `data/auditoria/` las cajas 
 - `overlaps` lista índices y tamaños de intersecciones de cajas de más de 5 cm en los tres ejes. Una escalera junto al templo puede compartir caja por diseño. En Feria hay 42 pares candidatos. Revisa las piezas antes de retirar una fachada.
 - Un GLB ausente o ilegible detiene la ejecución. Los avisos geométricos quedan en el informe. Para relieve real mide las esquinas en el mapa, especialmente al cruzar el borde del distrito.
 
+## Un remate que cambia la altura libre
+
+La [R6 de la Puerta de Hierros](../../README.md#modelar-en-blender) conserva los cinco pasos. Al probar los 4,20 m de altura del ejercicio en el paso estrecho norte, dos rayos a 4,19 m tocaban los remates de los extremos. La primera intersección al muestrear cada centímetro apareció a 4,13 m. El [dintel de colisión](../../examples/feria/scenery/d0_0.toml) comienza ahora a 4,12 m. La malla conserva su perfil. Esta es una comprobación del modelo y no una medición de gálibo de la puerta real.
+
 ## Comprueba el paso y su control negativo
 
 1. En [Feria](../../README.md#modelar-en-blender) comprueba los 45 rayos que atraviesan la malla y las cajas de los cinco huecos en [la prueba](../../tests/feria.test.mjs). El dintel debe seguir bloqueando. Una abertura libre en Blender no garantiza el paso en el juego.

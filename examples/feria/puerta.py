@@ -1,4 +1,4 @@
-"""Ejercicio de Blender. Desde la raíz del repositorio:
+"""Puerta de Hierros. Añade --r6 tras la ficha para cargar la malla de Albacete.
 blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json
 """
 import json
@@ -14,7 +14,7 @@ PIVOT = (-1205.9, -263.2)
 YAW = 1.438
 # Eje local X, anchura y altura del rectángulo libre en cada acceso, de sur a norte.
 PASOS = [(-14.615, 2.92, 3.88), (-8.165, 1.10, 4.20), (0, 4.52, 5.90),
-         (8.33, 1.32, 4.20), (14.89, 2.92, 3.88)]
+         (8.33, 1.32, 4.12), (14.89, 2.92, 3.88)]
 
 
 def camara(ficha):
@@ -177,19 +177,29 @@ def iluminar():
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    r6 = '--r6' in args
+    if r6:
+        args.remove('--r6')
     ruta = Path(args[0]) if args else Path(__file__).with_name('frontal.json')
     salida = Path(__file__).resolve().parents[2] / 'data' / 'feria' / ruta.stem
+    if r6:
+        salida = salida / 'r6'
     salida.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     camara(json.loads(ruta.read_text(encoding='utf-8')))
-    ladrillo = material('Ladrillo', (0.60,0.32,0.19))
-    arco = material('Rosca', (0.72,0.43,0.28))
-    piedra = material('Piedra', (0.86,0.78,0.61))
-    teja = material('Teja', (0.39,0.12,0.055))
-    hierro = material('Hierro', (0.07,0.06,0.06))
-    construir()
+    if r6:
+        modelo = Path(__file__).resolve().parent / 'models' / 'puerta.glb'
+        bpy.ops.import_scene.gltf(filepath=str(modelo))
+    else:
+        ladrillo = material('Ladrillo', (0.60,0.32,0.19))
+        arco = material('Rosca', (0.72,0.43,0.28))
+        piedra = material('Piedra', (0.86,0.78,0.61))
+        teja = material('Teja', (0.39,0.12,0.055))
+        hierro = material('Hierro', (0.07,0.06,0.06))
+        construir()
     verificar()
-    bpy.ops.export_scene.gltf(filepath=str(salida/'puerta.glb'), export_format='GLB', export_yup=True)
+    if not r6:
+        bpy.ops.export_scene.gltf(filepath=str(salida/'puerta.glb'), export_format='GLB', export_yup=True)
     iluminar()
     bpy.context.scene.render.filepath = str(salida/'vista.png')
     bpy.ops.wm.save_as_mainfile(filepath=str(salida/'puerta.blend'))
