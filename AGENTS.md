@@ -17,6 +17,7 @@ City Camera guarda cámaras y referencias de calle, proyecta las cámaras al map
 | Recuperar una toma local | [npm run referencias](tools/zones/references.mjs) | Busca la zona en `data/raw/referencias-zonas.json` o abre el índice HTML. |
 | Calcular una cámara sin abrir el juego | [npm run open-city](open-city.mjs) | Comprueba `OC_CAM` y `OC_BENCH_RES` en la salida. |
 | Renderizar el recinto | [npm run feria](examples/feria/captura.mjs) | Abre el nuevo PNG de `data/feria/<vista>/`. |
+| Medir una pieza con LiDAR | [npm run lidar](docs/lidar/README.md) | Comprueba teselas, puntos de suelo, perfil y alturas por cuerpo. |
 | Modificar la puerta didáctica | [puerta.py](examples/feria/puerta.py) | Comprueba los 45 rayos, el GLB y el render desde dos ángulos. |
 
 ## Guardar y recuperar una toma
@@ -81,6 +82,14 @@ Abre el archivo que acaba de imprimir la terminal. Contrasta la cúpula, el cont
 4. Sustituye en la orden de exportación la ficha, la carpeta que contiene `city.toml` y, si procede, el anclaje. Si existe `relief.toml`, el adaptador suma la cota a la altura del ojo. Una cámara fuera del mapa exige revisar la proyección, el distrito y los límites del relieve.
 5. Para una ciudad instalada en `ciudades/`, ejecuta la orden impresa desde la raíz de Open City. Para una ciudad externa, añade `OC_CIUDADES` con la ruta absoluta de la carpeta que contiene la ciudad. El nombre de la subcarpeta debe coincidir con `OC_CIUDAD`.
 
+## Medir antes de modelar
+
+1. Revisa la [guía de LiDAR](docs/lidar/README.md). Con [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado, usa `npm run lidar -- --plan` para la [puerta](examples/feria/lidar/puerta.json). En otro encargo pasa la ficha del objeto tras `--` en cada orden. Comprueba pivote, huella por cuerpo, giro y huso. Conserva una copia de los resultados anteriores.
+2. Para una descarga automática de prueba usa `npm run lidar -- --indice examples/feria/lidar/indice.json`. Si ya tienes el repositorio puedes medir sin descargar con `npm run lidar -- --muestra`. Estos recortes solo cubren la puerta.
+3. Para otra pieza usa la caché de la campaña con `--cache`. Descarga los bloques que falten con `--indice` si hay enlaces HTTPS autorizados. Con escritorio y Chromium, `--catalogo` localiza las fichas y `--cnig` intenta descargar desde el portal. Si el CNIG solicita intervención o responde 403, entrega las fichas y las claves de los LAZ pendientes. Continúa con el material disponible e identifica qué falta por medir.
+4. Abre `perfil.png` y lee `medidas.json` en `data/lidar/<id>/`. Registra año, clasificación, CRS, suelo, conteos y dispersión por cuerpo. Con menos de 20 puntos de cubierta deja la altura pendiente. Contrasta el perfil con fotos y ortofoto antes de fijar alero, cumbrera y remates.
+5. [Carga los puntos en una copia de Blender](docs/lidar/README.md#4-contrasta-la-malla-en-blender). Compara de frente y de lado. Exporta la geometría limpia, conserva las referencias en `data/` y atribuye los derivados. Entrega la decisión tomada por pieza junto a las capturas emparejadas.
+
 ## Modificar y validar el modelo
 
 [puerta.py](examples/feria/puerta.py) construye la puerta simplificada. Usa `frontal` y repite con `oblicua`. Las fichas aéreas del recinto exceden el límite de altura de este script.
@@ -101,6 +110,6 @@ Para validar el escenario desde City Camera con ambos proyectos contiguos, ejecu
 
 ## Verificación y entrega
 
-- Ejecuta `npm test`. Para aislar un cambio usa `node --test tests/camera.test.mjs`, `node --test tests/open-city.test.mjs` o `node --test tests/feria.test.mjs`. Usa datos sintéticos en las pruebas.
+- Ejecuta `npm test`. Para LiDAR añade `npm run test:lidar` y contrasta la muestra con la tabla de la guía. Para aislar un cambio usa `node --test tests/camera.test.mjs`, `node --test tests/open-city.test.mjs` o `node --test tests/feria.test.mjs`. Usa datos sintéticos en las pruebas.
 - Si cambias la geometría, revisa la misma cámara antes y después y recorre el paso afectado en ambos sentidos cuando sea posible. Los rayos de Blender prueban la malla y las pruebas de Node revisan las cajas. Indica por separado si comprobaste el recorrido en el juego.
 - Entrega las rutas de los resultados, la cámara utilizada, los comandos que funcionaron y las limitaciones observadas. Si solo calculaste la cámara, identifica la imagen de referencia como tal.

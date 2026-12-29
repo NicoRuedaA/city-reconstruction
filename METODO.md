@@ -29,13 +29,23 @@ Para cada toma apunta zona, identificador de ficha, fecha de la fuente, autor, l
 | Altura del ojo | Estimada en 2,5 m | Repetir si se dispone de una medida |
 | Patio trasero | Sin verificar | Buscar otra fuente antes de detallarlo |
 
-## 3. Construye primero el volumen
+## 3. Mide el suelo y separa las cubiertas
 
-Guarda la versión anterior y las cámaras. Levanta la huella, alinea la base con el terreno y revisa altura y cubierta desde las tres vistas. Añade después huecos, balcones, bajos, pavimento, árboles y mobiliario. Si sustituyes un edificio de relleno, comprueba que no queden dos fachadas ni dos colisiones en la misma parcela.
+Delimita cada cuerpo sobre la planta. Usa el pivote del objeto para [localizar las teselas y descargar los LAZ](docs/lidar/README.md#2-consigue-los-laz). Reúne las que crucen la huella y su entorno antes de medir. Prueba con la Puerta de Hierros mediante `npm run lidar -- --muestra`.
+
+![La planta delimita tres cuerpos. El alzado separa los dos niveles del central y las copas cercanas](docs/lidar/perfil.webp)
+
+*Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 [scne.es](https://www.scne.es/). [Cómo leer las dos vistas](docs/lidar/README.md#3-lee-la-nube).*
+
+Anota la mediana del suelo local y comprueba la pendiente en varios apoyos. Contrasta los puntos de edificio con la huella, la ortofoto y la oblicua. En la puerta, el percentil 95 del cuerpo central da 17,31 m porque incluye el frontón. El tejado del ejercicio llega a 14,45 m. Lleva a Blender cada pieza por separado y deja como estimación lo que no puedas distinguir.
+
+## 4. Construye primero el volumen
+
+Guarda la versión anterior y las cámaras. Levanta la huella, alinea la base con el terreno y revisa altura y cubierta desde las tres vistas. [Superpón la nube en una copia de Blender](docs/lidar/README.md#4-contrasta-la-malla-en-blender) y revisa también el perfil lateral. Añade después huecos, balcones, bajos, pavimento, árboles y mobiliario. Si sustituyes un edificio de relleno, comprueba que no queden dos fachadas ni dos colisiones en la misma parcela.
 
 En Open City empieza con la carpeta de ejemplo y revisa `city.toml`, `streets/`, `scenery/` y `models/`. Sigue la [guía de ciudades](https://github.com/NicoRuedaA/open-city/blob/main/docs/CIUDADES.md) para el formato y los créditos. Desde la raíz del juego valida tu carpeta con `cargo run -p city_tools -- validate mi_ciudad`.
 
-## 4. Repite la toma y recorre la calle
+## 5. Repite la toma y recorre la calle
 
 Vuelve a exportar [la misma ficha](README.md#probar-con-murcia) antes y después del cambio. Conserva ambas imágenes del juego con la versión del modelo. Mantén resolución, hora y condiciones comparables.
 

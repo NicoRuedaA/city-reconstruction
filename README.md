@@ -14,7 +14,7 @@
 
 El ejercicio de Blender empieza en la **Puerta de Hierros**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
 
-[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad) · [Guía para agentes](AGENTS.md)
+[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Medir con LiDAR](#medir-con-lidar) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad) · [Guía para agentes](AGENTS.md)
 
 ## Instalar
 
@@ -31,6 +31,7 @@ npm test
 | --- | --- |
 | Comparar las imágenes | Abre [docs/feria/comparar.html](docs/feria/comparar.html) desde la carpeta descargada. Funciona sin servidor. En GitHub verás el código. |
 | Usar el script de Maps | Ejecuta `npx playwright install chromium` una vez. Necesitas un escritorio. |
+| Medir las cubiertas | [uv](https://docs.astral.sh/uv/getting-started/installation/) y los [dos recortes LiDAR incluidos](examples/feria/lidar/). |
 | Construir la puerta | Blender en el PATH. El ejercicio se ha probado con Blender 5.3.1. |
 | Verla en el juego | Una copia de Open City con sus dependencias. Los [13 GLB](examples/feria/models/) ya están incluidos. |
 
@@ -98,6 +99,27 @@ La [foto de detalle](docs/feria/foto-detalle.webp) apenas deja ver los pabellone
 
 Prueba las vistas 01 y 02 del [comparador local](docs/feria/comparar.html). Desliza la línea por la punta de la estrella, los extremos del alero y la parte alta del arco. Así se ve enseguida si una corrección mejora solo un detalle o toda la silueta.
 
+## Medir con LiDAR
+
+Antes de levantar los muros, comprobamos la planta con Catastro y la ortofoto. Después usamos los pulsos láser del vuelo PNOA para medir cuánto sobresale cada cuerpo del suelo. La Puerta de Hierros tiene una dificultad que pasa desapercibida en la foto. **El límite entre dos teselas pasa por el tejado central.** Si descargas solo la del centro, pierdes parte de la cubierta.
+
+![La Puerta de Hierros cruza dos teselas LiDAR. A la derecha, coordenadas para localizarlas en el CNIG](docs/lidar/teselas.webp)
+
+Prueba con los datos del vuelo de 2025 que acompañan al ejercicio. La primera orden localiza las teselas. La segunda mide los tres pabellones y dibuja la planta y el alzado. Funciona sin abrir Blender ni el navegador.
+
+```bash
+npm run lidar -- --plan
+npm run lidar -- --muestra
+```
+
+Abre `data/lidar/puerta/perfil.png`. En el centro se ven dos grupos de puntos. El inferior dibuja el tejado y el superior sigue el frontón. Aquí los hemos superpuesto a la malla del ejercicio.
+
+![Puntos LiDAR naranjas sobre el modelo de Blender. El alero queda a 11,68 m, la cubierta a 14,45 m y el frontón a 18,03 m](docs/lidar/modelo.webp)
+
+*Las cotas son las del modelo. Los puntos permiten comprobar dónde se simplificó la geometría. Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC-BY 4.0 [scne.es](https://www.scne.es/).*
+
+La [guía ilustrada de LiDAR](docs/lidar/README.md) explica cómo [descargar los LAZ con un agente o a mano](docs/lidar/README.md#2-consigue-los-laz), interpretar las medidas y repetir el proceso con otro edificio. Para probar la descarga automática de los recortes sin escritorio usa `npm run lidar -- --indice examples/feria/lidar/indice.json`.
+
 ## Modelar en Blender
 
 Desde la raíz de City Camera ejecuta estos dos comandos. El primero mira de frente y el segundo desde el noreste.
@@ -124,6 +146,8 @@ El [script de Blender](examples/feria/puerta.py) construye **la fila superior**.
 5. **Comprueba el paso.** `verificar()` lanza nueve rayos por abertura, a tres alturas y tres posiciones laterales. El resultado esperado es `5 pasos · 45 rayos libres en la malla`. Las colisiones del motor se definen aparte.
 
 Cada ejecución deja `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/<nombre-de-la-ficha>/`. Abre el .blend para editar las piezas. Para usar tu propia cámara de la puerta, sustituye el último argumento por la ruta que imprimió `vista`. El script supone suelo plano y admite cámaras entre 1 y 200 m del centro.
+
+**Revisa la cubierta con los puntos reales.** Si has hecho la medición, [añade la nube a una copia del modelo](docs/lidar/README.md#4-contrasta-la-malla-en-blender). Comprueba de frente y de lado dónde cambia la pendiente. Para los huecos de los arcos vuelve a las fotos de la plaza y del interior.
 
 **Prueba una modificación.** En `construir()` cambia el radio del arco central de `3.1` a `2.0`. La prueba falla porque deja de caber el paso libre de 4,52 m. Recupera el radio inicial y vuelve a generar la malla. El [GLB de la demo](examples/feria/models/puerta.glb) se mantiene separado de las pruebas locales.
 
@@ -253,6 +277,6 @@ Usa tu ficha en lugar de `data/camara.json`. Elige `local` para una proyección 
 
 ## Autor y contribuciones
 
-**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Consulta los [créditos y licencias del ejercicio y las imágenes](docs/feria/README.md).
+**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Consulta los [créditos y licencias del ejercicio y las imágenes](docs/feria/README.md) y los [créditos de los recortes LiDAR](examples/feria/lidar/README.md).
 
-Para proponer cambios, ejecuta `npm test` y abre un PR con una prueba reproducible. Usa datos sintéticos y evita incluir originales, direcciones privadas, perfiles de navegador o el contenido de `data/`.
+Para proponer cambios, ejecuta `npm test` y abre un PR con una prueba reproducible. Si modificas LiDAR, ejecuta también `npm run test:lidar`. Usa datos sintéticos y evita incluir originales, direcciones privadas, perfiles de navegador o el contenido de `data/`.

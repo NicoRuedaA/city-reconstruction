@@ -14,7 +14,9 @@
     "referencias": "node tools/zones/references.mjs",
     "open-city": "node open-city.mjs",
     "test": "node --test",
-    "feria": "node examples/feria/captura.mjs"
+    "feria": "node examples/feria/captura.mjs",
+    "lidar": "uv run --no-project --python 3.12 --with-requirements tools/lidar/requirements.txt python tools/lidar/medir.py",
+    "test:lidar": "uv run --no-project --python 3.12 --with-requirements tools/lidar/requirements.txt python -m unittest discover -s tests -p test_lidar.py"
   },
   "dependencies": {
     "playwright": "1.65.1",
