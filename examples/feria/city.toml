@@ -3,7 +3,7 @@ name = "Feria"
 description = "Recinto Ferial de Albacete · de la Puerta de Hierros al Templete"
 authors = ["Rubén Moyano"]
 license = "CC-BY-4.0"
-provenance = "City Camera · Rubén Moyano. Catastro, IGN/CNIG y © colaboradores de OpenStreetMap (ODbL). https://github.com/rubmoyanop/city-camera/tree/main/docs/feria"
+provenance = "City Reconstruction · Rubén Moyano. Catastro, IGN/CNIG y © colaboradores de OpenStreetMap (ODbL). https://github.com/rubmoyanop/city-reconstruction/tree/main/docs/feria"
 [start]
 at = [176.0, 141.0]
 look_at = [128.0, 128.0]

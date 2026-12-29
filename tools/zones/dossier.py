@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / 'tools/lidar'))
 
 from medir import Site
 
-AGENT = 'CityCamera/1.0 (+https://github.com/rubmoyanop/city-camera)'
+AGENT = 'CityReconstruction/1.0 (+https://github.com/rubmoyanop/city-reconstruction)'
 
 
 def urls(spec):

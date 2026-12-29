@@ -35,7 +35,7 @@ test('El rumbo omitido exige confirmación explícita de norte', () => {
 test('El catálogo local incluye las cámaras sin fotografía', t => {
   assert.throws(() => segment('../fuera'));
   assert.match(raw.replaceAll('\\', '/'), /data\/raw\/$/);
-  const root = mkdtempSync(join(tmpdir(), 'city-camera-'));
+  const root = mkdtempSync(join(tmpdir(), 'city-reconstruction-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const dir = join(root, 'street-view');
   mkdirSync(dir);

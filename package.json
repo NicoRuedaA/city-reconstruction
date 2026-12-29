@@ -1,11 +1,11 @@
 {
-  "name": "city-camera",
+  "name": "city-reconstruction",
   "version": "1.0.0",
   "private": true,
   "description": "Reconstrucción urbana con Catastro, LiDAR, cámaras y Blender. Casos de Albacete y exportación para Open City.",
   "author": "Rubén Moyano (https://github.com/rubmoyanop)",
   "license": "MIT",
-  "repository": "github:rubmoyanop/city-camera",
+  "repository": "github:rubmoyanop/city-reconstruction",
   "engines": {
     "node": ">=22.18"
   },

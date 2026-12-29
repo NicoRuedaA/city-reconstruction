@@ -1,4 +1,4 @@
-// Desde City Camera, lanza Open City con esta ciudad externa y sin tocar las partidas.
+// Desde City Reconstruction, lanza Open City con esta ciudad externa y sin tocar las partidas.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';

@@ -1,4 +1,4 @@
-# City Camera
+# City Reconstruction
 
 **Reconstruye un tramo de ciudad con fotografías, Catastro, ortofotos y LiDAR.** En *Albacete · mundo abierto* guardamos la cámara de calle, medimos cada cuerpo del edificio y volvemos al mismo sitio para comprobar la geometría. Aquí puedes repetir el proceso en Blender y recorrer la Feria en [Open City](https://github.com/NicoRuedaA/open-city).
 
@@ -40,8 +40,8 @@ El ejercicio de Blender empieza en la **Puerta de Hierros**. Hay tres grandes ar
 Con Git y Node.js 22.18 o posterior, ejecuta lo siguiente.
 
 ```bash
-git clone https://github.com/rubmoyanop/city-camera.git
-cd city-camera
+git clone https://github.com/rubmoyanop/city-reconstruction.git
+cd city-reconstruction
 npm ci
 npm test
 ```
@@ -166,7 +166,7 @@ La [guía ilustrada de LiDAR](docs/lidar/README.md) explica cómo [descargar los
 
 ## Modelar en Blender
 
-Desde la raíz de City Camera ejecuta estos dos comandos. El primero mira de frente y el segundo desde el noreste.
+Desde la raíz de City Reconstruction ejecuta estos dos comandos. El primero mira de frente y el segundo desde el noreste.
 
 ```bash
 blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json
@@ -205,7 +205,7 @@ La puerta da acceso al paseo. Al fondo está la Capilla y, al cruzarla, aparece 
 | --- | --- |
 | ![Adoquines y dos filas de árboles entre los pabellones](docs/feria/open-city-paseo.webp) | ![Templete y balaustrada desde el sur de la plaza](docs/feria/open-city-templete.webp) |
 
-Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-camera`. Desde **City Camera**, elige una toma. La primera orden reproduce la portada.
+Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-reconstruction`. Desde **City Reconstruction**, elige una toma. La primera orden reproduce la portada.
 
 ```bash
 npm run feria -- ../open-city
@@ -228,8 +228,8 @@ El [lanzador](examples/feria/captura.mjs) carga la ciudad externa con `OC_CIUDAD
 Desde la raíz de **Open City**, en Bash, ejecuta lo siguiente.
 
 ```bash
-cargo run -p city_tools -- validate ../city-camera/examples/feria
-OC_CIUDADES="$PWD/../city-camera/examples" OC_CIUDAD=feria OC_TURISTA=1 cargo run --release -p city_app
+cargo run -p city_tools -- validate ../city-reconstruction/examples/feria
+OC_CIUDADES="$PWD/../city-reconstruction/examples" OC_CIUDAD=feria OC_TURISTA=1 cargo run --release -p city_app
 ```
 
 Atraviesa el arco central, sigue el paseo y cruza la Capilla. Rodea el Templete y vuelve por los soportales. Para empezar dentro de los Redondeles, añade `OC_START="-50.8,75.2"` antes de `cargo run` en la segunda orden.

@@ -10,7 +10,7 @@ En la foto se ven tres arcos. Desde el aire se distinguen tres tejados y, por en
 
 ## 1. Prueba con la muestra
 
-Desde la raíz de City Camera, con [Node y las dependencias instaladas](../../README.md#instalar), instala [uv](https://docs.astral.sh/uv/getting-started/installation/) y ejecuta lo siguiente.
+Desde la raíz de City Reconstruction, con [Node y las dependencias instaladas](../../README.md#instalar), instala [uv](https://docs.astral.sh/uv/getting-started/installation/) y ejecuta lo siguiente.
 
 ```bash
 npm run lidar -- --muestra

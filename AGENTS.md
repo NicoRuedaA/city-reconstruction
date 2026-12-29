@@ -1,10 +1,10 @@
-# City Camera · guía para agentes
+# City Reconstruction · guía para agentes
 
-City Camera guarda cámaras y referencias de calle, proyecta las cámaras al mapa de Open City e incluye un ejercicio de modelado de la Feria de Albacete. Empieza por el [ejemplo ilustrado](README.md) si necesitas contexto visual. Para elegir qué medir y desde dónde, consulta el [método](METODO.md).
+City Reconstruction reúne el método de Albacete para reconstruir zonas en 3D con fotografías, Catastro, LiDAR y Blender. Incluye dos estudios de edificios y un escenario de la Feria para Open City. Empieza por el [ejemplo ilustrado](README.md) si necesitas contexto visual. Para elegir qué medir y desde dónde, consulta el [método](METODO.md).
 
 ## Antes de trabajar
 
-- Ejecuta los comandos desde la raíz de City Camera, salvo donde se indique otra carpeta. Revisa `git status --short` y conserva los cambios locales. Usa Node.js 22.18 o posterior y `npm ci` en una copia nueva.
+- Ejecuta los comandos desde la raíz de City Reconstruction, salvo donde se indique otra carpeta. Revisa `git status --short` y conserva los cambios locales. Usa Node.js 22.18 o posterior y `npm ci` en una copia nueva.
 - Identifica la ciudad, la zona, la cámara y el resultado solicitado. Una ficha JSON, una referencia de calle, un render de Blender y una captura de Open City son entregables distintos.
 - Reutiliza la ficha existente si el objetivo es comparar versiones. Anota qué medidas proceden de cartografía, qué detalles observaste y qué valores estimaste. Guarda una copia de la vista anterior antes de regenerarla.
 - Mantén en `data/` las tomas privadas, los índices y las pruebas. Comprueba `git diff --cached --stat` antes de publicar. Para material de ejemplo documenta autor, origen, licencia y transformaciones como en [Feria](docs/feria/README.md).
@@ -115,10 +115,10 @@ Busca `5 pasos · 45 rayos libres en la malla`. Revisa `puerta.blend`, `puerta.g
 
 Los dos distritos comparten coordenadas en metros, con X al este, Z al sur e Y hacia arriba. La puerta está en `[128, 128]` y el Templete en `[-52.1, 102.8]`. Revisa las colocaciones de [este](examples/feria/scenery/d0_0.toml) y [oeste](examples/feria/scenery/d-1_0.toml). Las cajas `solid` se editan por separado. Las de la puerta siguen los ejes locales de la malla y las de `suelo.glb` agrupan muros y apoyos del recinto.
 
-Para validar el escenario desde City Camera con ambos proyectos contiguos, ejecuta en Bash o equivalente.
+Para validar el escenario desde City Reconstruction con ambos proyectos contiguos, ejecuta en Bash o equivalente.
 
 ```bash
-(cd ../open-city && cargo run -p city_tools -- validate ../city-camera/examples/feria)
+(cd ../open-city && cargo run -p city_tools -- validate ../city-reconstruction/examples/feria)
 ```
 
 ## Verificación y entrega
