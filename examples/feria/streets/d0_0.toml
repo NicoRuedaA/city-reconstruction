@@ -1,22 +1,16 @@
-# Calle de servicio ficticia en el borde norte de la plaza.
+# Vía de servicio para el distrito peatonal de demostración.
 [[node]]
-id = "oeste"
-at = [8.0, 24.0]
+id = "borde0"
+at = [0, 5]
 [[node]]
-id = "este"
-at = [248.0, 24.0]
-
+id = "borde256"
+at = [256, 5]
 [[street]]
-name = "Paseo"
-through = ["oeste", "este"]
+name = "Servicio 0"
+through = ["borde0", "borde256"]
 stop_before = [0.0, 0.0]
 lanes = [2.5]
 speed = 8.0
-
 [[block]]
-name = "Plaza"
-corners = [[0.0, 29.0, 0.0, 0.0], [256.0, 29.0, 0.0, 0.0], [256.0, 256.0, 0.0, 0.0], [0.0, 256.0, 0.0, 0.0]]
-
-[[block]]
-name = "Acera norte"
-corners = [[0.0, 0.0, 0.0, 0.0], [256.0, 0.0, 0.0, 0.0], [256.0, 19.0, 0.0, 0.0], [0.0, 19.0, 0.0, 0.0]]
+name = "Feria 0"
+corners = [[0, 10, 0, 0], [256, 10, 0, 0], [256, 256, 0, 0], [0, 256, 0, 0]]

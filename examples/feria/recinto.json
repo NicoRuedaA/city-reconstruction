@@ -1,0 +1,14 @@
+{
+  "zone": "feria",
+  "lat": 38.995976219,
+  "lon": -1.8693784044,
+  "heading": 351.027373,
+  "pitch": -51.673797,
+  "fov": 60,
+  "heightAboveGround": 146,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "source": "Vista aérea del Recinto Ferial, con los Redondeles al oeste y la plaza de los Ejidos al este."
+}

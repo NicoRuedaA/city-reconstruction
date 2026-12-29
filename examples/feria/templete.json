@@ -1,0 +1,14 @@
+{
+  "zone": "feria",
+  "lat": 38.9969463995,
+  "lon": -1.8703955666,
+  "heading": 355.585187,
+  "pitch": 6.897191,
+  "fov": 60,
+  "heightAboveGround": 1.7,
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "source": "Desde la plaza interior hacia la cúpula del Templete."
+}

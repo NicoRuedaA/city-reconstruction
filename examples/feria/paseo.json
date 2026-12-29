@@ -1,0 +1,14 @@
+{
+  "zone": "feria",
+  "lat": 38.9970056883,
+  "lon": -1.8687311193,
+  "heading": 278.286981,
+  "pitch": 1.293963,
+  "fov": 60,
+  "heightAboveGround": 1.7,
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "source": "Desde el paseo entre pabellones hacia el arco de la Capilla."
+}

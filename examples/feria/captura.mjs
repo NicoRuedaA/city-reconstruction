@@ -10,9 +10,9 @@ const read = file => readFileSync(join(import.meta.dirname, file), 'utf8');
 function capture() {
   const args = process.argv.slice(2);
   const dev = args.includes('--dev');
-  const [folder, view = 'juego', ...extra] = args.filter(a => a !== '--dev');
+  const [folder, view = 'recinto', ...extra] = args.filter(a => a !== '--dev');
   if (!folder || !/^[a-z0-9_-]+$/.test(view) || extra.length)
-    throw Error('Uso: npm run feria -- ../open-city [juego|frontal|oblicua|detalle|gps|plaza] [--dev]');
+    throw Error('Uso: npm run feria -- ../open-city [recinto|redondeles|templete|paseo|juego|frontal|oblicua|detalle|gps|plaza] [--dev]');
   const cwd = resolve(folder);
   if (!existsSync(join(cwd, 'crates/city_app/Cargo.toml'))) throw Error('Indica la raíz de Open City.');
   const camera = JSON.parse(read(view+'.json'));
@@ -28,7 +28,10 @@ function capture() {
     OC_MUTE: '1', OC_RADIO: 'no', OC_HORA: '16', OC_LLUVIA: '0',
   });
   env.RUST_MIN_STACK ??= '67108864';
-  const result = spawnSync('cargo', ['run', '--locked', ...(dev ? [] : ['--release']), '-p', 'city_app'],
+  const binary = process.env.OPEN_CITY_BIN;
+  const command = binary ? resolve(binary) : 'cargo';
+  const params = binary ? [] : ['run', '--locked', ...(dev ? [] : ['--release']), '-p', 'city_app'];
+  const result = spawnSync(command, params,
     { cwd, env, stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0 || !existsSync(image)) throw Error('Fallo al capturar. Revisa el registro de Open City.');

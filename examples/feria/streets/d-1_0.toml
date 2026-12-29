@@ -1,0 +1,16 @@
+# Vía de servicio para el distrito peatonal de demostración.
+[[node]]
+id = "borde-256"
+at = [-256, 5]
+[[node]]
+id = "borde0"
+at = [0, 5]
+[[street]]
+name = "Servicio -1"
+through = ["borde-256", "borde0"]
+stop_before = [0.0, 0.0]
+lanes = [2.5]
+speed = 8.0
+[[block]]
+name = "Feria -1"
+corners = [[-256, 10, 0, 0], [0, 10, 0, 0], [0, 256, 0, 0], [-256, 256, 0, 0]]

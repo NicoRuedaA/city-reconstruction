@@ -1,0 +1,14 @@
+{
+  "zone": "feria",
+  "lat": 38.9964613092,
+  "lon": -1.8698407509,
+  "heading": 328.325619,
+  "pitch": -43.644176,
+  "fov": 60,
+  "heightAboveGround": 91,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "source": "Vista oblicua de los Redondeles desde el sureste, hacia el Templete."
+}

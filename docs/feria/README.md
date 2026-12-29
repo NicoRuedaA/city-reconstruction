@@ -1,4 +1,4 @@
-# Puerta de Hierros · procedencia y cámaras
+# Recinto Ferial de Albacete · procedencia y cámaras
 
 La puerta está en el acceso principal al Recinto Ferial de Albacete. Las fotos y los renders se pueden comparar sin conexión. Tras clonar el repositorio, abre [comparar.html](comparar.html) en un navegador. Arrastra la línea o usa las flechas. En GitHub el enlace muestra el código fuente del HTML.
 
@@ -18,19 +18,34 @@ Los archivos `ejercicio-*.webp` proceden de [puerta.py](../../examples/feria/pue
 
 El modelo de Albacete usa seis materiales y 52 679 triángulos en su versión de cerca. El nivel lejano tiene 4 455. El escudo pétreo se interpretó a partir de [Albacete Escudo oficial](https://commons.wikimedia.org/wiki/File:Albacete_Escudo_oficial.png), Ignacio Gavira, dominio público según Commons. Los renders muestran el trabajo de modelado, con iluminación y entorno distintos de los de la foto.
 
-- Geometría y cámaras de trabajo adaptadas del proyecto Albacete · mundo abierto, Rubén Moyano. Los archivos de la ciudad de ejemplo y sus renders se ofrecen con [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Código bajo [MIT](../../LICENSE).
+- Geometría y cámaras de trabajo adaptadas del proyecto Albacete · mundo abierto, Rubén Moyano. Las aportaciones propias a la ciudad de ejemplo y sus renders se ofrecen con [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Código bajo [MIT](../../LICENSE).
 - La huella del recinto corresponde a la parcela 7973001WJ9177D de la [Dirección General del Catastro](https://www.sedecatastro.gob.es/), partes 6 a 10. Se utilizan dimensiones simplificadas del proyecto.
-- Referencias geográficas del proyecto original, ortofoto PNOA-MA, relieve y PNOA-LiDAR del [IGN/CNIG](https://www.scne.es/) con atribución CC BY 4.0 y [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) bajo ODbL. La plaza de prueba, las casas y el mobiliario son ilustrativos.
+- Referencias geográficas del proyecto original, ortofoto PNOA-MA, relieve y PNOA-LiDAR del [IGN/CNIG](https://www.scne.es/) con atribución CC BY 4.0 y [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) bajo ODbL. Las alturas de los árboles, el acabado de los edificios de fondo y los materiales del pavimento son aproximaciones.
+
+## El recinto y sus dos distritos
+
+Los [modelos](../../examples/feria/models/) del recinto proceden de *Albacete · mundo abierto*, de Rubén Moyano. Se adaptaron para el ejercicio con texturas PNG y geometría sin compresión meshopt. La Capilla, los pabellones, los anillos, los soportales, los siete portales, la Cuchillería, la valla, el Templete, el mástil y la estrella se colocan por separado. El script de Blender genera únicamente la puerta didáctica.
+
+- El conjunto se apoya en las 18 partes de la parcela 7973001WJ9177D del Catastro y en medidas del IGN/CNIG. Se ha simplificado la topografía a un plano. Los edificios de fondo son volúmenes de referencia con ventanas ilustrativas, sin interiores ni colisiones.
+- El trazado de plazas y calles, los árboles, las farolas y los bancos proceden de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Los datos derivados de OSM conservan la [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Los dos tramos de servicio del extremo norte permiten cargar los distritos peatonales en el juego y son ficticios.
+- Adoquín en espiga, adoquín gris y losa de granito de Rubén Moyano. Las texturas de asfalto y césped se han reducido y convertido a PNG a partir de [Asphalt 02 de Rob Tuytel](https://polyhaven.com/a/asphalt_02) y [Leafy Grass de Charlotte Baglioni](https://polyhaven.com/a/leafy_grass), ambas [CC0 de Poly Haven](https://polyhaven.com/license).
+
+| Cámara | Altura | Qué se ve |
+| --- | ---: | --- |
+| [recinto](../../examples/feria/recinto.json) | 146 m | [La Sartén completa desde el sur](open-city-recinto.webp) |
+| [redondeles](../../examples/feria/redondeles.json) | 91 m | [Anillos y plaza interior](open-city-redondeles.webp) |
+| [paseo](../../examples/feria/paseo.json) | 1,70 m | [Filas de árboles y Capilla](open-city-paseo.webp) |
+| [templete](../../examples/feria/templete.json) | 1,70 m | [Plaza y balaustrada](open-city-templete.webp) |
 
 ## Capturas de Open City
 
-[Ejercicio](open-city-demo.webp) y [versión detallada](open-city-r6.webp) se capturaron en [Open City, de NicoRuedaA y colaboradores](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843). Mismo distrito, cámara, 16 h, tiempo seco, calidad alta y fotograma 480. Consulta sus [créditos](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/CREDITS.md) y [fuentes y licencias](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/docs/FUENTES_Y_LICENCIAS.md) para el entorno. Los recursos de terceros conservan sus licencias.
+[Ejercicio](open-city-demo.webp) y [versión detallada](open-city-r6.webp) se capturaron en [Open City, de NicoRuedaA y colaboradores](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843). Mismo entorno, cámara, 16 h, tiempo seco y calidad alta. Para la serie se usaron capturas por tiempo y por fotograma. Consulta sus [créditos](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/CREDITS.md) y [fuentes y licencias](https://github.com/NicoRuedaA/open-city/blob/9575138fadc33d7eaa45f32bb7e0410a66def843/docs/FUENTES_Y_LICENCIAS.md) para el entorno. Los recursos de terceros conservan sus licencias.
 
 Para la segunda prueba se sustituyó el GLB del ejercicio en una copia temporal por el modelo de Albacete, tras descomprimir meshopt, deshacer la cuantización y convertir las texturas WebP a PNG. El GLB R6 se conserva en el proyecto de origen. El repositorio público incluye sus imágenes y el modelo simplificado del ejercicio.
 
 ## Cómo leer las diferencias
 
-Todas las cámaras usan 1,70 m sobre el suelo como **estimación**. Las distancias se miden en horizontal hasta el centro de la puerta, situado en X −1205,9 y Z −263,2 en Albacete. La posición del centro equivale a X 128 y Z 128 en el ejemplo de Open City.
+Las seis cámaras de la puerta usan 1,70 m sobre el suelo como **estimación**. Las distancias se miden en horizontal hasta el centro de la puerta, situado en X −1205,9 y Z −263,2 en Albacete. La posición del centro equivale a X 128 y Z 128 en el ejemplo de Open City.
 
 | Ficha | Distancia | Uso |
 | --- | ---: | --- |

@@ -2,13 +2,17 @@
 
 **De una foto de calle a un modelo que puedes recorrer en [Open City](https://github.com/NicoRuedaA/open-city).** Así trabajamos en *Albacete · mundo abierto*. Guardamos la cámara, construimos el volumen con medidas independientes y volvemos al mismo sitio para comprobar qué encaja.
 
+![Recinto Ferial de Albacete en Open City. Los Redondeles a la izquierda, los pabellones del paseo y la Puerta de Hierros a la derecha](docs/feria/open-city-recinto.webp)
+
+*El Recinto Ferial en Open City, visto desde 146 m. [Reproduce esta vista](#probar-en-open-city) o sigue el proceso desde la foto de la entrada.*
+
 | Puerta de Hierros · fotografía | Modelo de Albacete · Blender |
 | --- | --- |
 | ![Foto del arco central desde la plaza, con el alero y el escudo](docs/feria/foto-detalle.webp) | ![Render del mismo detalle con cámara estimada](docs/feria/modelo-detalle.webp) |
 
 *Fotografía de [Hetemacaba, CC0](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_%2835131%29.jpg). La posición de la segunda cámara se ha estimado visualmente. [Fuentes y créditos](docs/feria/README.md).*
 
-El ejemplo recorre la **Puerta de Hierros del Recinto Ferial de Albacete**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
+El ejercicio de Blender empieza en la **Puerta de Hierros**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
 
 [Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad)
 
@@ -28,9 +32,9 @@ npm test
 | Comparar las imágenes | Abre [docs/feria/comparar.html](docs/feria/comparar.html) desde la carpeta descargada. Funciona sin servidor. En GitHub verás el código. |
 | Usar el script de Maps | Ejecuta `npx playwright install chromium` una vez. Necesitas un escritorio. |
 | Construir la puerta | Blender en el PATH. El ejercicio se ha probado con Blender 5.3.1. |
-| Verla en el juego | Una copia de Open City con sus dependencias. El [GLB del ejercicio](examples/feria/models/puerta.glb) ya está incluido. |
+| Verla en el juego | Una copia de Open City con sus dependencias. Los [13 GLB](examples/feria/models/) ya están incluidos. |
 
-Puedes empezar directamente en [Blender](#modelar-en-blender) o [Open City](#probar-en-open-city) con las seis fichas incluidas. El ejercicio funciona sin cuenta de Google ni clave de API.
+Puedes empezar directamente en [Blender](#modelar-en-blender) o [Open City](#probar-en-open-city) con las fichas incluidas. El ejercicio funciona sin cuenta de Google ni clave de API.
 
 ## Leer la calle antes de modelar
 
@@ -120,17 +124,31 @@ Cada ejecución deja `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/<
 
 ## Probar en Open City
 
-![Captura real de la puerta del ejercicio dentro de Open City con los cinco pasos abiertos](docs/feria/open-city-demo.webp)
+La puerta da acceso al paseo. Al fondo está la Capilla y, al cruzarla, aparece la plaza del Templete. Desde arriba se entiende por qué los pabellones y los anillos del recinto se conocen como **la Sartén**.
 
-*Open City con el GLB incluido. La calle, las casas y los árboles forman un distrito de prueba. La posición y las dimensiones de la puerta proceden del ejercicio de Albacete.*
+![Los Redondeles, con la Capilla en primer plano y el Templete en el centro](docs/feria/open-city-redondeles.webp)
 
-Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-camera`. Desde **City Camera** lanza la captura.
+| Paseo hacia la Capilla | Plaza del Templete |
+| --- | --- |
+| ![Adoquines y dos filas de árboles entre los pabellones](docs/feria/open-city-paseo.webp) | ![Templete y balaustrada desde el sur de la plaza](docs/feria/open-city-templete.webp) |
+
+Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-camera`. Desde **City Camera**, elige una toma. La primera orden reproduce la portada.
 
 ```bash
 npm run feria -- ../open-city
+npm run feria -- ../open-city redondeles
+npm run feria -- ../open-city paseo
+npm run feria -- ../open-city templete
+npm run feria -- ../open-city juego
 ```
 
-El [lanzador](examples/feria/captura.mjs) usa `OC_CIUDADES` para cargar el ejemplo desde este repositorio, fija la cámara de `juego.json`, oculta la interfaz y guarda un PNG en `data/feria/juego/`. El juego se cierra al terminar. La primera compilación de Rust puede tardar varios minutos. Para una compilación de desarrollo añade `--dev`.
+El [lanzador](examples/feria/captura.mjs) carga la ciudad externa con `OC_CIUDADES`, oculta la interfaz y guarda un PNG en `data/feria/<vista>/`. El juego se cierra al terminar. La primera compilación puede tardar varios minutos. Añade `--dev` para compilar en desarrollo. Si ya tienes un ejecutable compatible, define `OPEN_CITY_BIN` con su ruta para saltarte la compilación.
+
+### Cómo encajan los dos distritos
+
+1. **Conserva el anclaje.** La puerta está en `[128, 128]` en el [distrito este](examples/feria/scenery/d0_0.toml). El Templete queda 180,1 m al oeste y 25,2 m al norte. Su posición `[-52.1, 102.8]` pertenece al [distrito oeste](examples/feria/scenery/d-1_0.toml). Open City usa coordenadas de ciudad también al cruzar el límite X = 0.
+2. **Continúa el suelo bajo los arcos.** Para el [suelo](examples/feria/models/suelo.glb) unimos 22 superficies de la plaza, los paseos, los anillos y los pasos. Recortamos las intersecciones antes de triangular para evitar que dos caras a la misma altura parpadeen. La textura del adoquín se repite cada 1,20 m y conserva el eje de la puerta.
+3. **Comprueba la línea de visión.** Desde [juego](examples/feria/juego.json) se ve la Capilla por el arco central. Desde [paseo](examples/feria/paseo.json) comprueba que las dos filas de árboles dejan libre el acceso. Desde [templete](examples/feria/templete.json) mira si la balaustrada se apoya en el suelo.
 
 ### Validar y entrar a pie
 
@@ -138,18 +156,22 @@ Desde la raíz de **Open City**, en Bash, ejecuta lo siguiente.
 
 ```bash
 cargo run -p city_tools -- validate ../city-camera/examples/feria
-OC_CIUDADES="$PWD/../city-camera/examples" OC_CIUDAD=feria cargo run --release -p city_app
+OC_CIUDADES="$PWD/../city-camera/examples" OC_CIUDAD=feria OC_TURISTA=1 cargo run --release -p city_app
 ```
 
-Busca el arco central, atraviesa el túnel y vuelve por un paso estrecho. El [archivo de escenario](examples/feria/scenery/d0_0.toml) coloca el GLB en `[128, 128]` con `yaw_deg = 82.39133`. Las cajas `solid` describen pilares y dinteles. Si cambias los huecos en Blender, actualiza esas cajas y repite el recorrido.
+Atraviesa el arco central, sigue el paseo y cruza la Capilla. Rodea el Templete y vuelve por los soportales. Para empezar dentro de los Redondeles, añade `OC_START="-50.8,75.2"` antes de `cargo run` en la segunda orden.
+
+El [archivo de escenario](examples/feria/scenery/d0_0.toml) coloca el GLB en `[128, 128]` con `yaw_deg = 82.39133`. Las cajas `solid` de la puerta describen pilares y dinteles. Las del suelo agrupan el resto de los muros y apoyos en coordenadas de ciudad. Si cambias los huecos en Blender, actualiza esas cajas y repite el recorrido.
 
 ### Mismo motor, otra malla
 
-![Captura de Open City con el modelo detallado de Albacete y la misma cámara](docs/feria/open-city-r6.webp)
+| Puerta del ejercicio | Puerta detallada de Albacete |
+| --- | --- |
+| ![La Capilla a través del arco de la puerta del ejercicio](docs/feria/open-city-demo.webp) | ![La misma vista de la puerta con detalles de forja y piedra](docs/feria/open-city-r6.webp) |
 
 En esta segunda prueba cargamos **el modelo detallado R6 de Albacete** en una copia del distrito. Se mantienen cámara, hora, luz y resolución. Mira el espesor del alero, la sombra de las dovelas y las rejas plegadas. La vista 08 del [comparador](docs/feria/comparar.html) alterna ambas capturas. La 07 enfrenta el ejercicio de Blender con el mismo GLB en el juego.
 
-**Alcance de la prueba.** Validamos el distrito y capturamos ambas versiones en [Open City 9575138](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843), Linux, Vulkan y perfil de desarrollo. Queda por comprobar a pie cada colisión. El GLB R6 no se distribuye con el ejercicio. [Procedencia, conversiones y licencias](docs/feria/README.md).
+**Alcance de la prueba.** Validamos los dos distritos y capturamos ambas versiones en [Open City 9575138](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843), Linux, Vulkan y perfil de desarrollo. La prueba automática comprueba el paso entre la plaza y el Templete contra las cajas del escenario. Queda por comprobar a pie cada colisión. El suelo es plano y las manzanas del fondo son decorado simplificado. El GLB R6 no se distribuye con el ejercicio. [Procedencia, conversiones y licencias](docs/feria/README.md).
 
 <details>
 <summary>Si el juego se cierra al arrancar o la captura sale negra</summary>

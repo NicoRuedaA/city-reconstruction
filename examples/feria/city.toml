@@ -1,14 +1,19 @@
-# Distrito de prueba para Open City. El entorno de la puerta es ilustrativo.
 format = 1
 name = "Feria"
-description = "Prueba de cámaras de la Puerta de Hierros"
+description = "Recinto Ferial de Albacete · de la Puerta de Hierros al Templete"
 authors = ["Rubén Moyano"]
 license = "CC-BY-4.0"
-provenance = "City Camera · Rubén Moyano. Referencias de Catastro e IGN/CNIG. https://github.com/rubmoyanop/city-camera/tree/main/docs/feria"
+provenance = "City Camera · Rubén Moyano. Catastro, IGN/CNIG y © colaboradores de OpenStreetMap (ODbL). https://github.com/rubmoyanop/city-camera/tree/main/docs/feria"
 [start]
 at = [176.0, 141.0]
 look_at = [128.0, 128.0]
+
 [[district]]
 at = [0, 0]
+kind = "free"
+cars = 0
+
+[[district]]
+at = [-1, 0]
 kind = "free"
 cars = 0

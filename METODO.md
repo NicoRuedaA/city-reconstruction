@@ -1,6 +1,6 @@
 # De una manzana al juego
 
-[Ejemplo ilustrado de la Puerta de Hierros](README.md#modelar-en-blender) · [Seis cámaras y sus fuentes](docs/feria/README.md) · [Prueba en Open City](README.md#probar-en-open-city)
+[Ejemplo ilustrado de la Puerta de Hierros](README.md#modelar-en-blender) · [Diez cámaras y sus fuentes](docs/feria/README.md) · [Prueba en Open City](README.md#probar-en-open-city)
 
 En Albacete empezamos con una plaza, un edificio reconocible y las calles por las que se llega. Para una primera prueba elige un tramo que puedas recorrer a pie en un minuto. El objetivo es entrar por una calle, reconocer la esquina y llegar al portal sin atravesar una pared.
 
