@@ -8,3 +8,7 @@ data/
 *.webp
 *.avif
 .DS_Store
+
+__pycache__/
+!docs/feria/*.webp
+examples/feria/generated/

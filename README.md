@@ -1,36 +1,173 @@
 # City Camera
 
-Guarda el punto de vista de una calle y vuelve a él en el juego para revisar una fachada. Es el script que uso en **Albacete · mundo abierto**, con un adaptador independiente para [Open City](https://github.com/NicoRuedaA/open-city).
+**De una foto de calle a un modelo que puedes recorrer en [Open City](https://github.com/NicoRuedaA/open-city).** Así trabajamos en *Albacete · mundo abierto*. Guardamos la cámara, construimos el volumen con medidas independientes y volvemos al mismo sitio para comprobar qué encaja.
 
-En Albacete me sirve para resolver preguntas concretas. Si una cornisa se ve demasiado alta, primero compruebo dónde estaba la cámara, a qué altura y con qué inclinación. Después vuelvo a mirar desde la esquina. Si el error sigue ahí, reviso el modelo con medidas independientes.
+| Puerta de Hierros · fotografía | Modelo de Albacete · Blender |
+| --- | --- |
+| ![Foto del arco central desde la plaza, con el alero y el escudo](docs/feria/foto-detalle.webp) | ![Render del mismo detalle con cámara estimada](docs/feria/modelo-detalle.webp) |
 
-**[Cómo empezar a modelar una manzana](METODO.md)** · [Probar con Murcia](#probar-con-murcia) · [Usar otra ciudad](#usar-otra-ciudad)
+*Fotografía de [Hetemacaba, CC0](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_%2835131%29.jpg). La posición de la segunda cámara se ha estimado visualmente. [Fuentes y créditos](docs/feria/README.md).*
+
+El ejemplo recorre la **Puerta de Hierros del Recinto Ferial de Albacete**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
+
+[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad)
 
 ## Instalar
 
-Con Node.js 22.18 o posterior, Git y una sesión de escritorio, abre una terminal y ejecuta estos comandos.
+Con Git y Node.js 22.18 o posterior, ejecuta lo siguiente.
 
 ```bash
 git clone https://github.com/rubmoyanop/city-camera.git
 cd city-camera
 npm ci
-npx playwright install chromium
 npm test
 ```
 
-El [script original](tools/street-view.cjs) y sus dependencias locales están en `tools/`. Usa `npm start` para que [el lanzador](start.cjs) encuentre Playwright y Chromium en tu equipo. Para usar otro Chrome puedes definir `CHROME_EXECUTABLE` con la ruta al ejecutable.
+| Qué quieres hacer | Qué necesitas |
+| --- | --- |
+| Comparar las imágenes | Abre [docs/feria/comparar.html](docs/feria/comparar.html) desde la carpeta descargada. Funciona sin servidor. En GitHub verás el código. |
+| Usar el script de Maps | Ejecuta `npx playwright install chromium` una vez. Necesitas un escritorio. |
+| Construir la puerta | Blender en el PATH. El ejercicio se ha probado con Blender 5.3.1. |
+| Verla en el juego | Una copia de Open City con sus dependencias. El [GLB del ejercicio](examples/feria/models/puerta.glb) ya está incluido. |
+
+Puedes empezar directamente en [Blender](#modelar-en-blender) o [Open City](#probar-en-open-city) con las seis fichas incluidas. El ejercicio funciona sin cuenta de Google ni clave de API.
+
+## Leer la calle antes de modelar
+
+| Vista desde la plaza | Vista desde el recinto |
+| --- | --- |
+| ![El mástil tapa parte de la fachada entre los pabellones laterales](docs/feria/foto-plaza.webp) | ![Desde el interior se aprecian el fondo del arco y las columnas de los pasos laterales](docs/feria/foto-interior.webp) |
+
+*Fotos de Hetemacaba, CC0. [Plaza](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_%2813989%29.jpg) e [interior](https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros.jpg).*
+
+1. **Desde la plaza**, sigue los tres tejados. El mástil cruza el centro del frontón en la imagen, pero está delante. Si lo unes a la cubierta, la vista oblicua delatará el error.
+2. **Desde dentro**, mira a ambos lados del arco. Las uniones bajas tienen columnas. Entre ellas hay que dejar sitio para pasar.
+3. **A pie de arco**, identifica qué sobresale y qué está retranqueado. Las dovelas forman el borde, el túnel continúa detrás y las rejas están recogidas. Separa las luces temporales de Feria de la estructura permanente.
+
+Para situar las piezas usamos la planta de Catastro, ortofoto PNOA, terreno y LiDAR. Las fotos ayudan a interpretar esos datos. En el [método de trabajo](METODO.md) explico cómo separar lo medido, lo observado y lo estimado.
 
 ## Guardar una cámara
 
 ```bash
-npm start -- --zona belluga "Plaza del Cardenal Belluga, Murcia"
+npm start -- --zona feria "Puerta de Hierros, Recinto Ferial, Albacete"
 ```
 
-1. Elige la panorámica en Maps. También puedes iniciar el programa con la URL larga de Maps entre comillas en lugar del nombre del sitio.
-2. Encuadra, suelta el ratón y espera a que se estabilice la dirección del navegador.
-3. En la terminal escribe **`vista` y pulsa Intro**. Verás la ruta de un JSON con la cámara. Repite desde otro ángulo o escribe `salir`.
+1. Abre una panorámica en el navegador. Comprueba que estás en el acceso al recinto. En los Jardinillos hay otra puerta.
+2. Encuadra el arco, suelta el ratón y espera a que se estabilice la dirección del navegador.
+3. **Escribe `vista` y pulsa Intro en la terminal**. Se guarda la ficha en `data/raw/zones/feria/street-view/`. Repite la toma desde una esquina y escribe `salir`.
 
-**Con Street View usa `vista`.** Intro en blanco activa la captura de imagen del script original. Las [directrices de Google sobre Street View](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) prohíben las capturas de sus panorámicas. Los modos de imagen requieren autorización específica. Usa fotos propias o con licencia compatible para materiales, texturas y comparativas que quieras compartir.
+El [lector de cámara](tools/street-view-pose.mjs) utiliza la posición de la panorámica resuelta. La dirección que has buscado puede quedar a varios metros. Para reconstruir el índice local ejecuta `npm run referencias` y abre `data/raw/referencias-zonas.html`.
+
+> [!IMPORTANT]
+> Usa `vista` con Street View. Intro en blanco activa la captura de imagen del script original. Las [directrices de Google](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) prohíben capturar sus panorámicas. Para las comparativas de esta guía usamos fotos CC0 de Wikimedia Commons. El archivo `data/` queda fuera de Git.
+
+### Una cámara que puedes repetir
+
+Estos son los datos esenciales de [juego.json](examples/feria/juego.json). Diseñamos esta vista a 31 m del centro de la puerta para comparar Blender y Open City.
+
+```json
+{
+  "lat": 38.9969274936,
+  "lon": -1.8679829729,
+  "heading": 277.60867,
+  "pitch": 14,
+  "fov": 60,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1440, "height": 810 }
+}
+```
+
+Mira al oeste, un poco al norte, con la cámara a 1,70 m del suelo y 14° hacia arriba. El visor tiene formato 16:9. Si cambias la altura o el campo de visión a mitad de una comparación, la misma puerta parecerá distinta.
+
+### Qué hacer cuando el GPS y la foto discrepan
+
+| Posición publicada · 59 m | Posición ajustada · 17 m |
+| --- | --- |
+| ![Desde las coordenadas de la foto se ve toda la puerta](docs/feria/modelo-gps.webp) | ![Desde el eje del arco encajan mejor el escudo y el alero](docs/feria/modelo-detalle.webp) |
+
+La [foto de detalle](docs/feria/foto-detalle.webp) apenas deja ver los pabellones. Al situar el modelo en la [posición publicada](examples/feria/gps.json) y apuntar al centro con 51° de campo vertical, entraba el edificio entero. Acercamos la cámara al eje del arco y ajustamos el rumbo y la inclinación **sin cambiar la malla**. La [segunda ficha](examples/feria/detalle.json) aproxima el encuadre. El punto de toma exacto sigue sin verificarse.
+
+Prueba las vistas 01 y 02 del [comparador local](docs/feria/comparar.html). Desliza la línea por la punta de la estrella, los extremos del alero y la parte alta del arco. Así se ve enseguida si una corrección mejora solo un detalle o toda la silueta.
+
+## Modelar en Blender
+
+Desde la raíz de City Camera ejecuta estos dos comandos. El primero mira de frente y el segundo desde el noreste.
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/frontal.json
+blender -b --factory-startup --python-exit-code 1 -P examples/feria/puerta.py -- examples/feria/oblicua.json
+```
+
+| Ejercicio · frontal | Ejercicio · oblicua |
+| --- | --- |
+| ![Volúmenes simplificados con tres arcos y dos pasos menores](docs/feria/ejercicio-frontal.webp) | ![La oblicua deja ver el espesor de los muros y los túneles](docs/feria/ejercicio-oblicua.webp) |
+| **Modelo de Albacete · misma frontal** | **Modelo de Albacete · misma oblicua** |
+| ![Versión detallada con rejas, remate y tejas](docs/feria/modelo-frontal.webp) | ![Versión detallada en escorzo con las uniones entre cuerpos](docs/feria/modelo-oblicua.webp) |
+
+El [script de Blender](examples/feria/puerta.py) construye **la fila superior**. La inferior muestra hasta dónde llegamos en Albacete al trabajar el ladrillo, la forja, los aleros, los faroles y el escudo. Es un modelo independiente, identificado aquí como R6.
+
+### Qué hace el script
+
+1. **Sitúa la cámara.** Convierte latitud y longitud a metros, resta el centro del edificio y deshace su giro de 1,438 radianes. En Blender la altura pasa a Z.
+2. **Levanta los tres cuerpos.** En `construir()` el pabellón central mide 12,40 m de frente. El alero queda a 11,68 m y la cubierta llega a 14,45 m. Los dos pabellones laterales terminan a 10,25 y 10,20 m.
+3. **Abre los túneles.** En `pabellon()` el contorno sube por una jamba, recorre el semicírculo en 24 tramos y baja por la otra. Al extruir ese perfil el arco queda abierto en toda su profundidad.
+4. **Añade el relieve.** Las dovelas sobresalen del muro. Los pilares dejan dos pasos estrechos bajo las cubiertas bajas. El frontón llega a 18,03 m y la aguja continúa por encima.
+5. **Comprueba el paso.** `verificar()` lanza nueve rayos por abertura, a tres alturas y tres posiciones laterales. El resultado esperado es `5 pasos · 45 rayos libres en la malla`. Las colisiones del motor se definen aparte.
+
+Cada ejecución deja `puerta.blend`, `puerta.glb` y `vista.png` en `data/feria/<nombre-de-la-ficha>/`. Abre el .blend para editar las piezas. Para usar tu propia cámara de la puerta, sustituye el último argumento por la ruta que imprimió `vista`. El script supone suelo plano y admite cámaras entre 1 y 200 m del centro.
+
+**Prueba una modificación.** En `construir()` cambia el radio del arco central de `3.1` a `2.0`. La prueba falla porque deja de caber el paso libre de 4,52 m. Recupera el radio inicial y vuelve a generar la malla. El [GLB de la demo](examples/feria/models/puerta.glb) se mantiene separado de las pruebas locales.
+
+## Probar en Open City
+
+![Captura real de la puerta del ejercicio dentro de Open City con los cinco pasos abiertos](docs/feria/open-city-demo.webp)
+
+*Open City con el GLB incluido. La calle, las casas y los árboles forman un distrito de prueba. La posición y las dimensiones de la puerta proceden del ejercicio de Albacete.*
+
+Prepara [Open City con Rust, Git LFS y sus recursos](https://github.com/NicoRuedaA/open-city/blob/main/docs/ENTORNO_DESARROLLO.md) junto a `city-camera`. Desde **City Camera** lanza la captura.
+
+```bash
+npm run feria -- ../open-city
+```
+
+El [lanzador](examples/feria/captura.mjs) usa `OC_CIUDADES` para cargar el ejemplo desde este repositorio, fija la cámara de `juego.json`, oculta la interfaz y guarda un PNG en `data/feria/juego/`. El juego se cierra al terminar. La primera compilación de Rust puede tardar varios minutos. Para una compilación de desarrollo añade `--dev`.
+
+### Validar y entrar a pie
+
+Desde la raíz de **Open City**, en Bash, ejecuta lo siguiente.
+
+```bash
+cargo run -p city_tools -- validate ../city-camera/examples/feria
+OC_CIUDADES="$PWD/../city-camera/examples" OC_CIUDAD=feria cargo run --release -p city_app
+```
+
+Busca el arco central, atraviesa el túnel y vuelve por un paso estrecho. El [archivo de escenario](examples/feria/scenery/d0_0.toml) coloca el GLB en `[128, 128]` con `yaw_deg = 82.39133`. Las cajas `solid` describen pilares y dinteles. Si cambias los huecos en Blender, actualiza esas cajas y repite el recorrido.
+
+### Mismo motor, otra malla
+
+![Captura de Open City con el modelo detallado de Albacete y la misma cámara](docs/feria/open-city-r6.webp)
+
+En esta segunda prueba cargamos **el modelo detallado R6 de Albacete** en una copia del distrito. Se mantienen cámara, hora, luz y resolución. Mira el espesor del alero, la sombra de las dovelas y las rejas plegadas. La vista 08 del [comparador](docs/feria/comparar.html) alterna ambas capturas. La 07 enfrenta el ejercicio de Blender con el mismo GLB en el juego.
+
+**Alcance de la prueba.** Validamos el distrito y capturamos ambas versiones en [Open City 9575138](https://github.com/NicoRuedaA/open-city/tree/9575138fadc33d7eaa45f32bb7e0410a66def843), Linux, Vulkan y perfil de desarrollo. Queda por comprobar a pie cada colisión. El GLB R6 no se distribuye con el ejercicio. [Procedencia, conversiones y licencias](docs/feria/README.md).
+
+<details>
+<summary>Si el juego se cierra al arrancar o la captura sale negra</summary>
+
+En el equipo de prueba la compilación sin optimizar necesitó más pila y tiempo para cargar los materiales. El lanzador configura 64 MiB de pila por defecto para los hilos de Rust y espera hasta el fotograma 480. En Linux con X11 disponible, la siguiente variante funcionó en el equipo de prueba.
+
+```bash
+(ulimit -s 65536 && env -u WAYLAND_DISPLAY npm run feria -- ../open-city --dev)
+```
+
+Comprueba que Git LFS haya descargado los recursos y que la consola indique `ciudad: Feria`. Si ves el fondo pero falta el modelo, verifica la presencia de `examples/feria/models/puerta.glb`.
+
+</details>
+
+## Referencia del capturador
+
+<details>
+<summary>Órdenes, rutas y opciones originales</summary>
 
 | Orden en la terminal | Comportamiento original |
 | --- | --- |
@@ -41,9 +178,13 @@ npm start -- --zona belluga "Plaza del Cardenal Belluga, Murcia"
 | Intro en blanco | Equivale a `limpia`, o a `interfaz` si arrancaste con `--con-interfaz`. |
 | `salir` | Cierra el navegador. |
 
-El archivo queda en `data/raw/zones/belluga/street-view/` o en `data/raw/street-view/` si omites la zona. Se actualiza el índice local `data/raw/referencias-zonas.html`. Puedes reconstruirlo con `npm run referencias`. La carpeta `data/` está excluida de Git. Guarda tu propia copia privada.
+El archivo queda en `data/raw/zones/<zona>/street-view/` o en `data/raw/street-view/` si omites la zona. Se actualiza el índice local `data/raw/referencias-zonas.html`. Puedes reconstruirlo con `npm run referencias`. La carpeta `data/` está excluida de Git. Guarda tu propia copia privada.
 
 **Si la cámara no se guarda**, verifica que estés dentro de una panorámica. Una búsqueda, un enlace corto y una petición con `viewpoint` todavía no identifican la posición efectiva. El lector interpreta la URL larga de escritorio, un formato que puede cambiar. Un rumbo omitido solo se acepta si la URL confirma expresamente el norte.
+
+El [script original](tools/street-view.cjs) y sus dependencias están en `tools/`. El [lanzador](start.cjs) localiza Chromium. También admite `CHROME_EXECUTABLE` con la ruta de Chrome. Los modos de imagen requieren autorización específica.
+
+</details>
 
 ## Probar con Murcia
 
@@ -87,6 +228,6 @@ Usa tu ficha en lugar de `data/camara.json`. Elige `local` para una proyección 
 
 ## Autor y contribuciones
 
-**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Las fuentes y fotografías de terceros conservan sus condiciones.
+**[Rubén Moyano](https://github.com/rubmoyanop)** · [Licencia MIT](LICENSE) para el código y la documentación. Consulta los [créditos y licencias del ejercicio y las imágenes](docs/feria/README.md).
 
 Para proponer cambios, ejecuta `npm test` y abre un PR con una prueba reproducible. Usa datos sintéticos y evita incluir originales, direcciones privadas, perfiles de navegador o el contenido de `data/`.

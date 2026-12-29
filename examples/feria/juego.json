@@ -1,0 +1,11 @@
+{
+  "zone": "feria",
+  "lat": 38.9969274936,
+  "lon": -1.8679829729,
+  "heading": 277.60867,
+  "pitch": 14,
+  "fov": 60,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1440, "height": 810 },
+  "source": "Cámara de comparación para Open City y Blender, a 31 m del pivote."
+}

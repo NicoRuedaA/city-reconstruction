@@ -1,0 +1,42 @@
+# X local recorre la fachada de sur a norte. Las cajas dejan abiertos los cinco pasos.
+[[group]]
+name = "Puerta de Hierros"
+pieces = [
+    { kind = "model", file = "puerta.glb", at = [128.0, 128.0], yaw_deg = 82.39133, solid = [
+        { center = [-17.57, 4.3, 0.0], size = [2.99, 8.6, 8.8] },
+        { center = [-11.66, 4.3, 0.0], size = [2.99, 8.6, 8.8] },
+        { center = [-14.615, 6.24, 0.0], size = [2.92, 4.72, 8.8] },
+        { center = [-9.185, 2.57, 0.0], size = [0.54, 5.14, 5.64] },
+        { center = [-7.145, 2.57, 0.0], size = [0.54, 5.14, 5.64] },
+        { center = [-8.18, 5.58, 0.0], size = [3.96, 2.76, 5.9] },
+        { center = [-4.23, 5.84, 0.0], size = [3.94, 11.68, 10.1] },
+        { center = [4.23, 5.84, 0.0], size = [3.94, 11.68, 10.1] },
+        { center = [0.0, 8.79, 0.0], size = [4.52, 5.78, 10.1] },
+        { center = [0.0, 14.15, 0.0], size = [5.5, 4.94, 4.8] },
+        { center = [7.2, 2.57, 0.0], size = [0.54, 5.14, 5.64] },
+        { center = [9.46, 2.57, 0.0], size = [0.54, 5.14, 5.64] },
+        { center = [8.32, 5.58, 0.0], size = [4.24, 2.76, 5.9] },
+        { center = [11.935, 4.3, 0.0], size = [2.99, 8.6, 8.8] },
+        { center = [17.845, 4.3, 0.0], size = [2.99, 8.6, 8.8] },
+        { center = [14.89, 6.24, 0.0], size = [2.92, 4.72, 8.8] }
+    ] },
+]
+
+[[group]]
+name = "Entorno de prueba"
+pieces = [
+    { kind = "lamp", at = [144.0, 108.0] },
+    { kind = "lamp", at = [138.0, 152.0] },
+    { kind = "plane_tree", at = [144.0, 102.0], height = 11.0 },
+    { kind = "plane_tree", at = [137.0, 157.0], height = 12.0 },
+    { kind = "plane_tree", at = [102.0, 99.0], height = 10.0 },
+    { kind = "plane_tree", at = [96.0, 153.0], height = 11.0 },
+    { kind = "plane_tree", at = [80.0, 105.0], height = 10.0 },
+    { kind = "plane_tree", at = [76.0, 143.0], height = 12.0 },
+    { kind = "bench", at = [149.0, 108.0], yaw_deg = -7.61 },
+    { kind = "bench", at = [143.0, 153.0], yaw_deg = 172.39 },
+    { kind = "planter", at = [145.0, 153.3], flower = true },
+    { kind = "planter", at = [151.0, 108.3], flower = true },
+    { kind = "building", at = [131.9, 98.5], size = [7.0, 19.0], height = 5.0, style = "balcones", tone = "crema", tiled = true },
+    { kind = "building", at = [124.1, 157.2], size = [7.0, 19.0], height = 5.0, style = "balcones", tone = "crema", tiled = true },
+]

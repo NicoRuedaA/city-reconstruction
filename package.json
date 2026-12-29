@@ -6,12 +6,15 @@
   "author": "Rubén Moyano (https://github.com/rubmoyanop)",
   "license": "MIT",
   "repository": "github:rubmoyanop/city-camera",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "start": "node start.cjs",
     "referencias": "node tools/zones/references.mjs",
     "open-city": "node open-city.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "feria": "node examples/feria/captura.mjs"
   },
   "dependencies": {
     "playwright": "1.65.1",

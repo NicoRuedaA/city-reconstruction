@@ -1,0 +1,11 @@
+{
+  "zone": "feria",
+  "lat": 38.9969439077,
+  "lon": -1.8681410728,
+  "heading": 277.6,
+  "pitch": 36,
+  "fov": 51,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1360, "height": 1024 },
+  "source": "Aproximación visual al encuadre de Hetemacaba (35131). Posición, orientación, altura y campo estimados."
+}

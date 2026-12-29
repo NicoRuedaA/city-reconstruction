@@ -1,0 +1,12 @@
+{
+  "zone": "feria",
+  "lat": 38.996758,
+  "lon": -1.867707,
+  "heading": 292.82,
+  "pitch": 10,
+  "fov": 51,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1360, "height": 1024 },
+  "source": "Hetemacaba, CC0, https://commons.wikimedia.org/wiki/File:Puerta_de_Hierros_de_Albacete_(35131).jpg",
+  "note": "Posición publicada y orientación calculada hacia el centro. Altura y campo estimados."
+}

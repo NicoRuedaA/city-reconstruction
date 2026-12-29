@@ -1,0 +1,11 @@
+{
+  "zone": "feria",
+  "lat": 38.9969005854,
+  "lon": -1.8677186012,
+  "heading": 277.55,
+  "pitch": 9,
+  "fov": 30,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1440, "height": 810 },
+  "source": "Cámara de trabajo sobre el eje de la puerta. Posición de la vista puerta-frontal-e de Albacete, con óptica e inclinación ajustadas para el ejercicio."
+}

@@ -1,0 +1,11 @@
+{
+  "zone": "feria",
+  "lat": 38.997238352,
+  "lon": -1.8679174035,
+  "heading": 230.04,
+  "pitch": 9,
+  "fov": 36,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1440, "height": 810 },
+  "source": "Cámara de trabajo desde el noreste. Posición de la vista puerta-oblicua-ne de Albacete, con orientación y óptica ajustadas."
+}
