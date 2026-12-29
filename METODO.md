@@ -1,0 +1,42 @@
+# De una manzana al juego
+
+En Albacete empezamos con una plaza, un edificio reconocible y las calles por las que se llega. Para una primera prueba elige un tramo que puedas recorrer a pie en un minuto. El objetivo es entrar por una calle, reconocer la esquina y llegar al portal sin atravesar una pared.
+
+## 1. Fija el mapa antes de abrir Blender
+
+Dibuja el perímetro de trabajo y marca tres puntos fáciles de identificar en planta, por ejemplo dos esquinas y un paso de peatones. Anota la proyección, el origen, los ejes y la unidad. En [Open City](https://github.com/NicoRuedaA/open-city/blob/main/docs/CIUDADES.md) cada distrito mide 256 × 256 m. X crece al este, Z al sur e Y hacia arriba.
+
+En España usamos huellas de Catastro, ortofoto PNOA para comprobar la planta, MDT para el suelo y LiDAR para contrastar alturas. Comprueba fecha, licencia y atribución de cada fuente. Antes de medir un alero, compara suelo y nube en varios puntos despejados para detectar diferencias de cota. Separa el cuerpo principal, áticos y torreones.
+
+## 2. Guarda tres cámaras de referencia
+
+| Vista | Qué comprobar | Qué suele engañar |
+| --- | --- | --- |
+| Frontal desde la acera opuesta | Portales, número de huecos y línea de cornisa | Árboles y vehículos que tapan la planta baja |
+| Oblicua desde la esquina | Fondo de balcones, retranqueos y continuidad de medianeras | Confundir dos fincas con una sola |
+| Llegada a unos diez metros | Escalones, bordillo, accesos y escala del mobiliario | Una foto lejana oculta desniveles pequeños |
+
+[Guarda la cámara con `vista`](README.md#guardar-una-cámara). Comprueba dónde terminó el visor. Al buscar una parroquia puedes acabar en la parada de taxis de enfrente. Conserva el punto de observación y el objeto observado por separado. Si falta un detalle, cambia de acera o déjalo pendiente.
+
+Para cada toma apunta zona, identificador de ficha, fecha de la fuente, autor, licencia y detalle visible. Para las comparaciones de imágenes usa fotos propias o autorizadas. Una tabla de trabajo puede empezar así.
+
+| Elemento | Evidencia | Acción |
+| --- | --- | --- |
+| Huella | Medida en cartografía | Comprobar la esquina con la ortofoto |
+| Seis balcones | Observados en foto propia | Revisar el vuelo en la oblicua |
+| Altura del ojo | Estimada en 2,5 m | Repetir si se dispone de una medida |
+| Patio trasero | Sin verificar | Buscar otra fuente antes de detallarlo |
+
+## 3. Construye primero el volumen
+
+Guarda la versión anterior y las cámaras. Levanta la huella, alinea la base con el terreno y revisa altura y cubierta desde las tres vistas. Añade después huecos, balcones, bajos, pavimento, árboles y mobiliario. Si sustituyes un edificio de relleno, comprueba que no queden dos fachadas ni dos colisiones en la misma parcela.
+
+En Open City empieza con la carpeta de ejemplo y revisa `city.toml`, `streets/`, `scenery/` y `models/`. Sigue la [guía de ciudades](https://github.com/NicoRuedaA/open-city/blob/main/docs/CIUDADES.md) para el formato y los créditos. Desde la raíz del juego valida tu carpeta con `cargo run -p city_tools -- validate mi_ciudad`.
+
+## 4. Repite la toma y recorre la calle
+
+Vuelve a exportar [la misma ficha](README.md#probar-con-murcia) antes y después del cambio. Conserva ambas imágenes del juego con la versión del modelo. Mantén resolución, hora y condiciones comparables.
+
+Si dispones de una foto con permiso de uso, superpón el render al 50 % sin estirar la imagen. Si toda la escena se desplaza, revisa posición y rumbo. Si el centro coincide y los extremos divergen, comprueba campo de visión y aspecto. Si solo falla una cornisa en varias tomas, vuelve a medir esa pieza.
+
+Termina andando en ambos sentidos. Prueba el primer escalón, la puerta y la esquina. Repite a distancia para ver los cambios de detalle. Deja anotado qué se midió, qué se estimó y qué queda pendiente para quien continúe la calle.

@@ -1,0 +1,21 @@
+{
+  "name": "city-camera",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cámaras de referencia para modelar ciudades. Método de Albacete y exportación para Open City.",
+  "author": "Rubén Moyano (https://github.com/rubmoyanop)",
+  "license": "MIT",
+  "repository": "github:rubmoyanop/city-camera",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node start.cjs",
+    "referencias": "node tools/zones/references.mjs",
+    "open-city": "node open-city.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "1.65.1",
+    "proj4": "2.23.0",
+    "smol-toml": "1.9.1"
+  }
+}

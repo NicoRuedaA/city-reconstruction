@@ -1,0 +1,10 @@
+{
+  "zone": "belluga",
+  "lat": 37.9838818905,
+  "lon": -1.1296820519,
+  "heading": 79.35,
+  "pitch": 4,
+  "fov": 60,
+  "heightAboveGround": 1.7,
+  "viewport": { "width": 1200, "height": 800 }
+}
