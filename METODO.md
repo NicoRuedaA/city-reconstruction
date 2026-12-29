@@ -18,7 +18,7 @@ En España usamos huellas de Catastro, ortofoto PNOA para comprobar la planta, M
 | Oblicua desde la esquina | Fondo de balcones, retranqueos y continuidad de medianeras | Confundir dos fincas con una sola |
 | Llegada a unos diez metros | Escalones, bordillo, accesos y escala del mobiliario | Una foto lejana oculta desniveles pequeños |
 
-[Guarda la cámara con `vista`](README.md#guardar-una-cámara). Comprueba dónde terminó el visor. Al buscar una parroquia puedes acabar en la parada de taxis de enfrente. Conserva el punto de observación y el objeto observado por separado. Si falta un detalle, cambia de acera o déjalo pendiente.
+[Guarda cada toma](README.md#guardar-una-cámara) con `limpia` o `interfaz` si necesitas la imagen, o con `vista` si solo necesitas la cámara. Comprueba dónde terminó el visor. Al buscar una parroquia puedes acabar en la parada de taxis de enfrente. Conserva el punto de observación y el objeto observado por separado. Si falta un detalle, cambia de acera o déjalo pendiente.
 
 Para cada toma apunta zona, identificador de ficha, fecha de la fuente, autor, licencia y detalle visible. Para las comparaciones de imágenes usa fotos propias o autorizadas. Una tabla de trabajo puede empezar así.
 

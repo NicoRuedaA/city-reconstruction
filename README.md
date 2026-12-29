@@ -14,7 +14,7 @@
 
 El ejercicio de Blender empieza en la **Puerta de Hierros**. Hay tres grandes arcos a la vista. Al acercarte descubres otros dos pasos entre los pabellones. Si modelas una fachada plana, en la foto puede dar el pego y en el juego te estampas contra el muro.
 
-[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad)
+[Instalar](#instalar) · [Guardar una cámara](#guardar-una-cámara) · [Modelar en Blender](#modelar-en-blender) · [Probar en Open City](#probar-en-open-city) · [Adaptarlo a otra ciudad](#usar-otra-ciudad) · [Guía para agentes](AGENTS.md)
 
 ## Instalar
 
@@ -58,12 +58,17 @@ npm start -- --zona feria "Puerta de Hierros, Recinto Ferial, Albacete"
 
 1. Abre una panorámica en el navegador. Comprueba que estás en el acceso al recinto. En los Jardinillos hay otra puerta.
 2. Encuadra el arco, suelta el ratón y espera a que se estabilice la dirección del navegador.
-3. **Escribe `vista` y pulsa Intro en la terminal**. Se guarda la ficha en `data/raw/zones/feria/street-view/`. Repite la toma desde una esquina y escribe `salir`.
+3. Vuelve a la terminal y elige qué guardar. Puedes hacer varias tomas sin cerrar el navegador.
 
-El [lector de cámara](tools/street-view-pose.mjs) utiliza la posición de la panorámica resuelta. La dirección que has buscado puede quedar a varios metros. Para reconstruir el índice local ejecuta `npm run referencias` y abre `data/raw/referencias-zonas.html`.
+| Quiero guardar… | Escribo y pulso Intro | Archivos |
+| --- | --- | --- |
+| Solo la cámara y el enlace a la panorámica | `vista` | JSON |
+| La imagen y la cámara, intentando ocultar los controles | `limpia` o **Intro en blanco** | PNG, JSON y HTML |
+| La imagen con los controles visibles y la cámara | `interfaz` | PNG, JSON y HTML |
 
-> [!IMPORTANT]
-> Usa `vista` con Street View. Intro en blanco activa la captura de imagen del script original. Las [directrices de Google](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) prohíben capturar sus panorámicas. Para las comparativas de esta guía usamos fotos CC0 de Wikimedia Commons. El archivo `data/` queda fuera de Git.
+Cada toma queda en `data/raw/zones/feria/street-view/`. Los archivos comparten identificador. Abre el PNG para revisar la referencia, usa el JSON para repetir la toma en el juego y abre el HTML para compararla con un visor compatible con `?vista=`. Para Open City usa [el adaptador](#probar-con-murcia).
+
+**Ejemplo.** Pulsa Intro frente a la puerta. Muévete hasta una esquina y escribe `interfaz` para conservar también los controles de esa vista. Escribe `salir` para terminar. El [catálogo local](#referencia-del-capturador) se actualiza con cada toma.
 
 ### Una cámara que puedes repetir
 
@@ -188,25 +193,17 @@ Comprueba que Git LFS haya descargado los recursos y que la consola indique `ciu
 
 ## Referencia del capturador
 
-<details>
-<summary>Órdenes, rutas y opciones originales</summary>
+El [lanzador](start.cjs) localiza Chromium y ejecuta el [script original](tools/street-view.cjs). Puedes indicar otra instalación con `CHROME_EXECUTABLE`. Para que **Intro guarde la interfaz** desde el principio usa esta variante.
 
-| Orden en la terminal | Comportamiento original |
-| --- | --- |
-| `vista` | Guarda solo la ficha de cámara, con enlace a la panorámica. |
-| `rechazar` | Intenta pulsar «Rechazar todo» en el aviso de cookies. |
-| `limpia` | Guarda PNG, JSON y HTML. Intenta ocultar controles si reconoce al proveedor. |
-| `interfaz` | Guarda los mismos archivos con los controles visibles. |
-| Intro en blanco | Equivale a `limpia`, o a `interfaz` si arrancaste con `--con-interfaz`. |
-| `salir` | Cierra el navegador. |
+```bash
+npm start -- --con-interfaz --zona feria "Recinto Ferial de Albacete"
+```
 
-El archivo queda en `data/raw/zones/<zona>/street-view/` o en `data/raw/street-view/` si omites la zona. Se actualiza el índice local `data/raw/referencias-zonas.html`. Puedes reconstruirlo con `npm run referencias`. La carpeta `data/` está excluida de Git. Guarda tu propia copia privada.
+- Las órdenes [`vista`, `limpia` e `interfaz`](#guardar-una-cámara) se escriben en la terminal y tienen prioridad sobre la opción de arranque. `rechazar` intenta pulsar «Rechazar todo» en el aviso de cookies. `salir` cierra el navegador.
+- Si `limpia` conserva los controles, consulta `interfaceHidden` en la ficha. El script los oculta cuando reconoce el lienzo y el crédito de la panorámica. Si falta alguno, guarda la imagen con la interfaz visible.
+- Con `--zona` las tomas van a `data/raw/zones/<zona>/street-view/`. Sin esa opción van a `data/raw/street-view/`. Para reconstruir el índice ejecuta `npm run referencias` y abre `data/raw/referencias-zonas.html`. La carpeta `data/` está excluida de Git.
 
-**Si la cámara no se guarda**, verifica que estés dentro de una panorámica. Una búsqueda, un enlace corto y una petición con `viewpoint` todavía no identifican la posición efectiva. El lector interpreta la URL larga de escritorio, un formato que puede cambiar. Un rumbo omitido solo se acepta si la URL confirma expresamente el norte.
-
-El [script original](tools/street-view.cjs) y sus dependencias están en `tools/`. El [lanzador](start.cjs) localiza Chromium. También admite `CHROME_EXECUTABLE` con la ruta de Chrome. Los modos de imagen requieren autorización específica.
-
-</details>
+**Si la cámara no se guarda**, entra en la panorámica y espera a que la URL deje de cambiar. El [lector](tools/street-view-pose.mjs) necesita la dirección larga de escritorio con la posición y la orientación efectivas. Una búsqueda, un enlace corto o una petición con `viewpoint` pueden llevar a otro punto. Si la URL omite el rumbo, el lector exige una confirmación explícita de que mira al norte.
 
 ## Probar con Murcia
 
@@ -247,6 +244,12 @@ Usa tu ficha en lugar de `data/camara.json`. Elige `local` para una proyección 
 - `heightAboveGround` se estima en 2,5 m. Si conoces la altura en metros define `STREET_VIEW_HEIGHT`. `STREET_VIEW_WIDTH` y `STREET_VIEW_HEIGHT_PX` cambian el visor, de 1200 × 800 por defecto.
 - `capturedAt` indica cuándo guardaste la ficha. Anota por separado la fecha que muestra la panorámica.
 - **`x`, `z`, `game` y el HTML original pertenecen a Albacete.** Su origen es el Altozano. El enlace `?vista=` necesita un juego compatible, configurable con `STREET_VIEW_GAME_URL`. Open City usa las coordenadas geográficas de la ficha y vuelve a proyectarlas para cada ciudad.
+
+## Trabajar con un agente
+
+[AGENTS.md](AGENTS.md) reúne los comandos, los archivos de salida y las comprobaciones para cada tarea. Si tienes los dos repositorios en carpetas contiguas, puedes empezar con este encargo.
+
+> Lee AGENTS.md. Reproduce la vista del Templete en Open City con `examples/feria/templete.json`. Comprueba en la imagen si la balaustrada toca el suelo y si se ve la cúpula completa. Devuélveme el PNG y las coordenadas de la cámara. Si solo puedes exportar la ficha, dime qué falta para renderizar.
 
 ## Autor y contribuciones
 
