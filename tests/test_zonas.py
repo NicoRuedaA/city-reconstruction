@@ -11,9 +11,11 @@ from PIL import Image
 from shapely import LineString, Point, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/zones'))
+import mds
 from alturas import measure_parts
-from comparar import check_camera, compare
+from comparar import check_camera, compare, compare_folders
 from dossier import Site, commons, frontages, parts, urls
+from PIL.TiffImagePlugin import ImageFileDirectory_v2
 
 
 class ZonesTest(unittest.TestCase):
@@ -110,3 +112,68 @@ class ZonesTest(unittest.TestCase):
             Image.new('RGB', (16, 10)).save(b)
             with self.assertRaisesRegex(ValueError, 'proporciones'):
                 compare([a, b], folder)
+
+    def test_surface_model_without_laz(self):
+        cells = np.array(
+            [[x, y, h] for x, y, h in ((x + 0.5, y + 0.5, 12) for x in range(20) for y in range(20))]
+        ).T
+        cells[2][(cells[0] > 10) & (cells[1] > 10)] = 20
+        cells[2][cells[1] < 4] = 0
+        rows = mds.measure_parts(
+            {
+                'llana': box(0, 5, 9, 19),
+                'dos': box(0, 11, 20, 20),
+                'patio': box(0, 0, 9, 9),
+                'corta': box(0, 5, 3, 8),
+            },
+            cells,
+        )
+        self.assertEqual(rows['llana']['roof']['p50'], 12)
+        self.assertNotIn('review', rows['llana'])
+        self.assertEqual(rows['dos']['review'], 'varias alturas')
+        self.assertIn('sin cubierta', rows['patio']['review'])
+        self.assertIn('pequeña', rows['corta']['review'])
+        self.assertNotIn('p50', rows['corta']['roof'])
+
+    def test_surface_model_grid_is_centred_and_north_up(self):
+        square = [[-9, -9], [9, -9], [9, 9], [-9, 9]]
+        spec = {'id': 'a', 'lat': 38.99, 'lon': -1.85, 'epsg': 25830, 'yaw': 0, 'projection': 'local'}
+        site = Site({**spec, 'parts': {'a': square}})
+        e, n = site.e, site.n
+        tags = ImageFileDirectory_v2()
+        for tag, value in ((33550, (2.5, 2.5, 0.0)), (33922, (0.0, 0.0, 0.0, e - 5, n + 5, 0.0))):
+            tags.tagtype[tag] = 12
+            tags[tag] = value
+        heights = np.zeros((4, 4), dtype='f4')
+        heights[0, 3], heights[3, 0] = 9, -3e38
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'mds.tif'
+            Image.fromarray(heights).save(path, tiffinfo=tags)
+            x, y, h = mds.grid(path, site)
+            turned = Site({**spec, 'yaw': np.pi / 2, 'parts': {'a': square}})
+            u, v, _ = mds.grid(path, turned)
+        # La esquina noreste, a 3,75 m del centro, salvo la escala de la proyección.
+        self.assertEqual(h.max(), 9)
+        self.assertEqual(h.min(), 0)
+        self.assertAlmostEqual(x[h == 9][0], 3.75, delta=0.15)
+        self.assertAlmostEqual(y[h == 9][0], 3.75, delta=0.15)
+        np.testing.assert_allclose((u, v), (y, -x), atol=1e-6)
+
+    def test_folder_comparison(self):
+        with tempfile.TemporaryDirectory() as d:
+            before, after, photos = (Path(d) / k for k in ('antes', 'despues', 'fotos'))
+            for folder in (before, after, photos):
+                folder.mkdir()
+            Image.new('RGB', (16, 9), 'red').save(before / 'plaza.png')
+            Image.new('RGB', (32, 18), 'blue').save(after / 'plaza.webp')
+            Image.new('RGB', (10, 10)).save(photos / 'plaza.jpg')
+            Image.new('RGB', (16, 9)).save(after / 'nueva.png')
+            page = compare_folders(before, after, Path(d) / 'out', photos).read_text(encoding='utf-8')
+            self.assertEqual(page.count('data:image/webp;base64,'), 3)
+            self.assertIn('Solo en una carpeta: nueva', page)
+            Image.new('RGB', (16, 10)).save(before / 'plaza.png')
+            with self.assertRaisesRegex(ValueError, 'plaza: los encuadres'):
+                compare_folders(before, after, Path(d) / 'out')
+            (before / 'plaza.png').unlink()
+            with self.assertRaisesRegex(ValueError, 'Ninguna vista'):
+                compare_folders(before, after, Path(d) / 'out')

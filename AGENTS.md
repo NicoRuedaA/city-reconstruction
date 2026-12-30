@@ -16,6 +16,7 @@ City Reconstruction reúne el método de Albacete para reconstruir zonas en 3D c
 | Revisar la Feria en 3D | [npm run visor](docs/lidar/README.md#explorar-el-recinto-en-3d) | Abre `data/visor/feria.html` y compara la nube con los dos distritos. |
 | Reunir fuentes de una zona | [npm run dossier](docs/investigacion/README.md) | Revisa la planta y los errores de cada proveedor. |
 | Medir varias fincas | [npm run alturas](tools/zones/alturas.py) | Distingue partes completas, medidas y pendientes. |
+| Medir sin LAZ | [npm run alturas -- <dossier> --mds](docs/investigacion/README.md#sin-descargar-laz) | Compara con la ortofoto: el vuelo es el primero. |
 | Superponer dos imágenes | [npm run comparar](docs/fotogrametria/README.md) | Revisa relación de aspecto, cámara y dos puntos de control. |
 | Revisar GLB y niveles de detalle | [npm run auditar](docs/validacion/README.md) | Examina avisos y cruces de cajas en la escena. |
 | Obtener una referencia de calle | [npm start](start.cjs) | Lee la ficha que imprime la terminal y comprueba la imagen si la pediste. |

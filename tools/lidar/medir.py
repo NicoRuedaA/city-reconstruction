@@ -206,9 +206,9 @@ def crop(site, files):
     return np.hstack(chunks)
 
 
-def stats(values):
+def stats(values, minimum=20):
     result = {'n': len(values)}
-    if len(values) >= 20:
+    if len(values) >= minimum:
         result.update(
             zip(('p10', 'p50', 'p95', 'max'), np.percentile(values, [10, 50, 95, 100]).round(3).tolist())
         )
