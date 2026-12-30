@@ -52,7 +52,10 @@ async function main() {
       await page.waitForTimeout(600);
       if (page.url() !== href) { console.log('Espera a que termine el giro y repite.'); continue; }
       const pose = panoramaPose(href);
-      if (!pose || await page.getByText(/No hay imágenes de Street View disponibles|No Street View imagery available/i).isVisible()) {
+      // Maps deja el mismo texto fuera de la pantalla, para lectores, aunque la panorámica se haya abierto.
+      const notice = page.getByText(/No hay imágenes de Street View disponibles|No Street View imagery available/i).first();
+      const empty = await notice.isVisible() && (await notice.boundingBox())?.y >= 0;
+      if (!pose || empty) {
         console.log('Abre una panorámica y espera a que la dirección muestre sus coordenadas y orientación.');
         continue;
       }
