@@ -45,6 +45,31 @@ El [barrido](../../tools/zones/alturas.py) recorta la nube una vez y usa un índ
 
 Las dos últimas columnas se solapan. En `alturas.json` se marca una parte si tiene menos de 20 puntos de suelo o cubierta, o si el suelo entre p10 y p95 varía más de 0,50 m. En este último caso puede haber percentiles y aviso a la vez. No apliques esas alturas a ciegas. [Lee el perfil del edificio](../lidar/README.md#3-lee-la-nube) y decide qué representa cada grupo de puntos.
 
+### Sin descargar LAZ
+
+Si el CNIG responde 403 o solo necesitas una primera altura, usa `--mds`. Descarga del [servicio WCS del IGN](https://wcs-mds.idee.es/mds?service=WCS&request=GetCapabilities) un recorte del modelo de superficies de edificios, con una altura sobre el suelo cada 2,5 m. No hacen falta navegador, cuenta ni teselas, y sirve para los husos 29, 30 y 31.
+
+```bash
+npm run alturas -- data/dossiers/calle-ancha --mds
+npm run alturas -- examples/feria/lidar/puerta.json --mds
+```
+
+La primera orden mide las partes del dossier. La segunda mide una [ficha con cuerpos propios](../../examples/feria/lidar/puerta.json), útil cuando Catastro da un monumento entero como una sola parte. El resultado queda en `data/dossiers/<id>/alturas-mds.json`, junto a `alturas.json`, para contrastar las dos medidas.
+
+| Contraste en la Feria | LiDAR 2025, p50 / p95 | `--mds`, p50 / p95 |
+| --- | ---: | ---: |
+| Pabellón sur | 9,07 / 9,93 m | 9,00 / 9,75 m |
+| Cuerpo central | 12,97 / 17,31 m | 14,00 / 17,00 m |
+
+En las ocho partes catastrales del recinto que se miden con ambos, la diferencia típica entre medianas es de 0,38 m y ninguna llega a 1,5 m. Son pocas y de un mismo conjunto: comprueba otra zona antes de generalizar.
+
+- **Procede del primer vuelo LiDAR.** Un edificio posterior falta o conserva la altura del anterior. Compara con la ortofoto.
+- **Solo cuentan celdas enteras dentro de la huella.** Las piezas pequeñas o estrechas quedan pendientes: en Calle Ancha se miden 53 de 235 partes. Con menos de seis celdas no hay percentiles.
+- Una torre fina pierde la punta. Usa los LAZ para aleros, cumbreras y remates.
+- Se marca para revisar una parte con más de una cuarta parte de la huella sin cubierta, o con cubiertas a más de 3,1 m entre p20 y p80.
+
+Atribución: *Obra derivada de MDSnE2,5 CC-BY 4.0 [scne.es](https://www.scne.es/)*.
+
 ## Deja una investigación que otro pueda retomar
 
 Anota por afirmación la pieza, la fuente, la fecha y una de cuatro etiquetas. **[V]** es una medida comprobada, **[O]** una observación visual, **[E]** una estimación y **[NV]** una incógnita. Un proyecto municipal explica la intención de la obra. Contrástalo con una foto posterior, alinea el plano con tres puntos fijos y mide el error en un cuarto. Conserva las discrepancias en la [entrega del agente](../agentes/README.md).

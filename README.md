@@ -85,6 +85,7 @@ npm run comparar -- docs/casos/catedral.jpg docs/casos/catedral-foto.webp
 | --- | --- |
 | `npm run dossier -- examples/calle-ancha/zona.json --fotos 2` | Consulta Catastro, IGN, OSM, Panoramax y Commons. Guarda la planta y las referencias en privado. |
 | `npm run alturas -- data/dossiers/calle-ancha --plan` | Calcula las teselas del lote. Con los LAZ preparados, quita `--plan` para medir todas las partes completas. |
+| `npm run alturas -- data/dossiers/calle-ancha --mds` | Mide las cubiertas con el modelo de 2,5 m del IGN, [sin descargar LAZ](docs/investigacion/README.md#sin-descargar-laz). |
 | `npm run lidar -- --muestra` | Mide el ejemplo de Feria con los dos recortes incluidos. |
 | `npm run auditar -- examples/feria/city.toml` | Revisa las cajas y costes de los dos distritos. |
 | `npm run comparar -- docs/casos/calle-ancha-conjunto.webp docs/casos/calle-ancha-conjunto-lod1.webp` | Crea una comparación local con muestreo de color. |
