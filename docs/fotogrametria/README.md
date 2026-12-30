@@ -25,4 +25,14 @@ Abre el HTML impreso en la terminal. Mueve la cortina y selecciona **Opacidad de
 
 Con dos fichas del capturador añade `--camaras data/antes.json data/despues.json`. Se cotejan latitud, longitud, rumbo circular, inclinación, altura, campo visual, eje y resolución de cada imagen. La coincidencia de las fichas no comprueba por sí sola la óptica aplicada por un motor. Una pareja sin fichas se marca como pendiente de verificación. Si las proporciones difieren, repite el render con el encuadre correcto.
 
+### Varias vistas a la vez
+
+Pasa dos carpetas para revisar una tanda completa. Se emparejan las imágenes con el mismo nombre, aunque cambie la extensión, y se reúnen en una página con una cortina por vista. Con `--fotos` aparece debajo la fotografía que se llame igual. Las que falten en una carpeta se listan al final.
+
+```bash
+npm run comparar -- data/antes data/despues --fotos data/fotos
+```
+
+La página lleva copias reducidas a 1600 px. Para medir color o registrar huellas SHA-256 compara la pareja por separado.
+
 **Encargo de control.** Repite la oblicua de [Feria](../feria/README.md), identifica un elemento oculto por el mástil y comprueba la separación desde dentro del recinto. Registra el punto de vista desde el que cambia la conclusión.

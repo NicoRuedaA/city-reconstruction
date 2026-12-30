@@ -89,6 +89,7 @@ npm run comparar -- docs/casos/catedral.jpg docs/casos/catedral-foto.webp
 | `npm run lidar -- --muestra` | Mide el ejemplo de Feria con los dos recortes incluidos. |
 | `npm run auditar -- examples/feria/city.toml` | Revisa las cajas y costes de los dos distritos. |
 | `npm run comparar -- docs/casos/calle-ancha-conjunto.webp docs/casos/calle-ancha-conjunto-lod1.webp` | Crea una comparación local con muestreo de color. |
+| `npm run comparar -- data/antes data/despues` | Reúne en una página [todas las vistas](docs/fotogrametria/README.md#varias-vistas-a-la-vez) con el mismo nombre. |
 
 ## Leer la calle antes de modelar
 

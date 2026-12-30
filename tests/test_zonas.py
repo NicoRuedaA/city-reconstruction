@@ -13,7 +13,7 @@ from shapely import LineString, Point, box
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/zones'))
 import mds
 from alturas import measure_parts
-from comparar import check_camera, compare
+from comparar import check_camera, compare, compare_folders
 from dossier import Site, commons, frontages, parts, urls
 from PIL.TiffImagePlugin import ImageFileDirectory_v2
 
@@ -158,3 +158,22 @@ class ZonesTest(unittest.TestCase):
         self.assertAlmostEqual(x[h == 9][0], 3.75, delta=0.15)
         self.assertAlmostEqual(y[h == 9][0], 3.75, delta=0.15)
         np.testing.assert_allclose((u, v), (y, -x), atol=1e-6)
+
+    def test_folder_comparison(self):
+        with tempfile.TemporaryDirectory() as d:
+            before, after, photos = (Path(d) / k for k in ('antes', 'despues', 'fotos'))
+            for folder in (before, after, photos):
+                folder.mkdir()
+            Image.new('RGB', (16, 9), 'red').save(before / 'plaza.png')
+            Image.new('RGB', (32, 18), 'blue').save(after / 'plaza.webp')
+            Image.new('RGB', (10, 10)).save(photos / 'plaza.jpg')
+            Image.new('RGB', (16, 9)).save(after / 'nueva.png')
+            page = compare_folders(before, after, Path(d) / 'out', photos).read_text(encoding='utf-8')
+            self.assertEqual(page.count('data:image/webp;base64,'), 3)
+            self.assertIn('Solo en una carpeta: nueva', page)
+            Image.new('RGB', (16, 10)).save(before / 'plaza.png')
+            with self.assertRaisesRegex(ValueError, 'plaza: los encuadres'):
+                compare_folders(before, after, Path(d) / 'out')
+            (before / 'plaza.png').unlink()
+            with self.assertRaisesRegex(ValueError, 'Ninguna vista'):
+                compare_folders(before, after, Path(d) / 'out')
